@@ -62,7 +62,7 @@ export default function AboutPage() {
           <div className="overflow-hidden rounded-3xl border border-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/rakib-portrait.jpg"
+              src="/images/rakib-about.jpg"
               alt="Rakib Ahmed, founder of Rakib Web Studio"
               className="h-full w-full object-cover"
             />
