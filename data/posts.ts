@@ -1,11 +1,15 @@
 // Blog posts live here. To publish a new post, add one entry to this array —
 // the blog index and the post page are generated automatically at build time.
-// Body is an array of paragraphs (plain text).
+// Body is an array of paragraphs (plain text). A body string starting with
+// "![alt](src)" renders as an image inside the post.
 export type Post = {
   slug: string;
   title: string;
   date: string;
   excerpt: string;
+  // Optional hero image, shown at the top of the post page and used as the
+  // social share image. Put the file under public/blog/<slug>/.
+  image?: { src: string; alt: string };
   body: string[];
 };
 
@@ -15,6 +19,10 @@ export const posts: Post[] = [
     title: "After Black Friday: turn one-time buyers into repeat customers",
     date: "2026-11-27",
     excerpt: "Black Friday brings a rush of one-time buyers. What you do in the ten days after decides whether they ever come back. Here is the plan.",
+    image: {
+      src: "/blog/after-black-friday-turn-one-time-buyers-into-repeat-customers/hero-1200x630.png",
+      alt: "Turn one-time buyers into repeat customers — what to do in the ten days after the sale.",
+    },
     body: [
       "Black Friday is over. The rush is gone — the orders that came in all day Friday have stopped, the inbox is quiet, and the store is back to normal. Every store feels it on Saturday morning. But here is the thing most stores miss: the sale is not the end of the week. It is the start of the next job — turning the people who bought once into people who come back.",
       "A Black Friday buyer is not a normal buyer. They bought the discount as much as the product. They probably bought from four or five stores in the same weekend. And by next week, they may not remember your store's name. That is what Black Friday is. The stores that make money from it are the ones that do something about it in the days after — while the buyer still remembers them.",
@@ -48,6 +56,7 @@ export const posts: Post[] = [
       "That is an afternoon's work — and the difference between a sale that ends on Friday and one that keeps paying through December and into next year.",
       "## The habit underneath it all",
       "Everything above is the Black Friday version of a habit that should run after every sale, all year: thank them, check in, ask for a review, make the second order easy, stay in touch. I wrote the full system out in [What happens after someone buys from you?](/blog/what-happens-after-someone-buys-from-you) — this is the same system, run faster, while the buyer still remembers you.",
+      "![The repeat-customer loop: thank them, check in, ask for a review, then make the second order easy — then repeat.](/blog/after-black-friday-turn-one-time-buyers-into-repeat-customers/repeat-customer-loop-1200x630.png)",
       "Do it for the buyers you won this weekend, and the sale does not end on Friday. It turns into customers who come back — and bring people with them.",
       "If your website makes any of this hard — no way to join the list, no easy reorder, nowhere to leave a review — that is the first thing to fix. The free [website audit](/tools) takes two minutes and shows you exactly where buyers get stuck. Or message me on [WhatsApp](https://wa.me/8801577173135) and I will look at it with you.",
     ],

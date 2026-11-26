@@ -23,13 +23,17 @@ export function generateMetadata({ params }: { params: { slug: string } }): Meta
     title: post.title,
     description,
     alternates: { canonical: `/blog/${params.slug}` },
+    ...(post.image
+      ? { openGraph: { images: [{ url: `${site.url}${post.image.src}`, alt: post.image.alt }] } }
+      : {}),
   };
 }
 
 // Body paragraphs support lightweight links: [label](/internal) or
 // [label](https://external). Everything else renders as plain text.
 // Paragraphs starting with "## " render as section headings and feed the
-// "In this post" contents list.
+// "In this post" contents list. A paragraph of the form "![alt](/path.png)"
+// renders as an image inside the post.
 function renderRichText(text: string) {
   return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part, i) => {
     const m = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
@@ -113,6 +117,16 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           </h1>
           <p className="mt-5 font-serif text-lg leading-relaxed text-porcelain/85">{post.excerpt}</p>
 
+          {post.image && (
+            <figure className="mt-10">
+              <img
+                src={post.image.src}
+                alt={post.image.alt}
+                className="h-auto w-full border border-line"
+              />
+            </figure>
+          )}
+
           {contents.length > 0 && (
             <nav className="mt-10 border border-line p-6">
               <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">
@@ -143,6 +157,20 @@ export default function PostPage({ params }: { params: { slug: string } }) {
                   >
                     {label}
                   </h2>
+                );
+              }
+              const img = paragraph.match(/^!\[([^\]]*)\]\(([^)]+)\)$/);
+              if (img) {
+                const [, alt, src] = img;
+                return (
+                  <figure key={i} className="py-2">
+                    <img
+                      src={src}
+                      alt={alt}
+                      loading="lazy"
+                      className="h-auto w-full border border-line"
+                    />
+                  </figure>
                 );
               }
               return (
