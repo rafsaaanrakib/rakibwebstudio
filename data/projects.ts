@@ -23,6 +23,20 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "metro-flex-gym",
+    image: "/images/case-studies/metro-flex-gym.jpg",
+    name: "Metro Flex Gym",
+    tag: "Fitness · Website, Offers & Ongoing Care",
+    copy: "Built the complete website for a 4,200 sq ft gym in Chattogram — membership plans, offers, schedule, gallery and payments, in English and Bangla.",
+    result: "13-page website live on the gym's own domain since November 2026, kept current with ongoing updates.",
+    outcome: "A complete website for a real gym — live, and kept current.",
+    outcomePoints: ["13 pages on its own domain", "Offers, schedule & payments built in", "English + Bangla, updated ongoing"],
+    detail:
+      "Designed and built the gym's full website with its own domain and hosting: gents, ladies and student membership pages, a live offers section, class and trainer schedules, gallery, payment page and FAQ — with Bangla names alongside the English menu so every member can find their way. Joining runs through WhatsApp, the way members already talk to the gym. Since launch I keep it current: new offer campaigns, updated posters and pages as the gym's prices and schedule change.",
+    deliverables: ["13-page website with domain & hosting", "Membership, offers, schedule & payment pages", "Ongoing updates and offer campaigns"],
+    link: "https://metroflexgym.com.bd",
+  },
+  {
     slug: "wearzana",
     image: "/images/case-studies/wearzana.jpg",
     name: "WearZana.com",
