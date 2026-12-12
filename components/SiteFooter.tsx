@@ -70,6 +70,7 @@ export default function SiteFooter() {
             <Link href="/services" className="hover:text-porcelain">Services</Link>
             <Link href="/platform" className="hover:text-porcelain">Platform</Link>
             <Link href="/work" className="hover:text-porcelain">Work</Link>
+            <Link href="/portfolio" className="hover:text-porcelain">Portfolio</Link>
             <Link href="/tools" className="hover:text-porcelain">Free Tools</Link>
             <Link href="/blog" className="hover:text-porcelain">Blog</Link>
             <Link href="/ebook" className="hover:text-porcelain">The Book — $11.99</Link>

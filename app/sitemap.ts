@@ -14,6 +14,7 @@ const LAST_CHANGE: Record<string, string> = {
   "": CHANGED,
   "/services": CHANGED,
   "/work": CHANGED,
+  "/portfolio": "2026-12-12",
   "/tools": CHANGED,
   "/blog": CHANGED,
   "/ebook": CHANGED,
