@@ -1,24 +1,26 @@
 import type { Config } from "tailwindcss";
 
-// Design system v3 — "editorial monochrome".
-// Near-black neutral base, warm bone text, hairline rules, one signal colour
-// (cyan) used only for a live-status dot and the globe's route markers.
-// Everything else is black, white and warm greys: restraint reads premium.
+// Design system v4 DEMO — "gallery".
+// Light editorial: warm gallery white, warm ink, photography carries the
+// colour, one deep-teal accent for actions only. Chrome removed: no
+// eyebrows, no arrows, no middle dots, no numbered markers. Sentence-case
+// headlines. Token names kept from v3 so every page flips coherently;
+// values are the new direction.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        night: "#0A0A0B",
-        panel: "#121214",
-        panel2: "#17171A",
-        line: "rgba(236, 236, 230, 0.13)",
-        porcelain: "#ECECE6",
-        mist: "#C6C2BA",
-        accent: "#E8E6DF",
-        violet: "#A8A8AD",
-        mint: "#B8B4AB",
-        signal: "#38BDF8",
+        night: "#FAFAF7",
+        panel: "#F1EEE5",
+        panel2: "#E9E4D8",
+        line: "rgba(22, 19, 14, 0.14)",
+        porcelain: "#16130E",
+        mist: "#5C554A",
+        accent: "#0B4F45",
+        violet: "#6E675C",
+        mint: "#0B4F45",
+        signal: "#0B4F45",
       },
       fontFamily: {
         display: ["var(--font-archivo)", "Helvetica", "Arial", "sans-serif"],
