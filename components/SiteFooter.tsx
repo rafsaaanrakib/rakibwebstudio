@@ -16,14 +16,14 @@ export default function SiteFooter() {
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16">
         <div className="flex flex-wrap items-end justify-between gap-8">
           <div>
-            <p className="font-display text-4xl font-extrabold uppercase leading-none tracking-tight text-porcelain sm:text-5xl">
+            <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-porcelain sm:text-5xl">
               Rakib<span className="text-signal">.</span>
             </p>
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.28em] text-mist">
-              Web Studio — Business Growth Partner
+            <p className="mt-3 text-sm font-semibold text-mist">
+              Web studio, business growth partner
             </p>
           </div>
-          <p className="flex items-center gap-2.5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
+          <p className="flex items-center gap-2.5 text-sm font-semibold text-mist">
             <span className="relative flex h-2 w-2">
               <span className="absolute h-full w-full animate-ping rounded-full bg-signal opacity-60" />
               <span className="h-2 w-2 rounded-full bg-signal" />
@@ -34,8 +34,8 @@ export default function SiteFooter() {
 
         <div className="mt-14 grid items-end gap-8 border-t border-line pt-10 lg:grid-cols-2">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">
-              The Newsletter
+            <p className="text-sm font-semibold text-porcelain">
+              The newsletter
             </p>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-mist">
               One email whenever a new post goes live — the systems that turn
@@ -48,7 +48,7 @@ export default function SiteFooter() {
 
         <div className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-3">
           <div className="flex flex-col gap-2.5 text-sm text-mist">
-            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">Contact</p>
+            <p className="mb-1 text-sm font-semibold text-porcelain">Contact</p>
             <a href={`mailto:${site.contactEmail}`} className="break-words hover:text-porcelain">{site.contactEmail}</a>
             <a href={whatsappLink()} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain">
               WhatsApp {site.whatsappDisplay}
@@ -58,7 +58,7 @@ export default function SiteFooter() {
             </a>
           </div>
           <div className="flex flex-col gap-2.5 text-sm text-mist">
-            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">Follow</p>
+            <p className="mb-1 text-sm font-semibold text-porcelain">Follow</p>
             {socials.map((s) => (
               <a key={s.label} href={s.href} target="_blank" rel="noopener noreferrer" className="hover:text-porcelain">
                 {s.label}
@@ -66,7 +66,7 @@ export default function SiteFooter() {
             ))}
           </div>
           <div className="flex flex-col gap-2.5 text-sm text-mist">
-            <p className="mb-1 font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">Explore</p>
+            <p className="mb-1 text-sm font-semibold text-porcelain">Explore</p>
             <Link href="/services" className="hover:text-porcelain">Services</Link>
             <Link href="/platform" className="hover:text-porcelain">Platform</Link>
             <Link href="/work" className="hover:text-porcelain">Work</Link>
@@ -81,8 +81,8 @@ export default function SiteFooter() {
           </div>
         </div>
 
-        <p className="mt-14 border-t border-line pt-5 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
-          {`© ${new Date().getFullYear()} Rakib Web Studio — Rakib Ahmed · Based in ${site.location} · Working worldwide`}
+        <p className="mt-14 border-t border-line pt-5 text-sm font-semibold text-mist/70">
+          {`© ${new Date().getFullYear()} Rakib Web Studio, Rakib Ahmed. Based in ${site.location}, working worldwide.`}
         </p>
       </div>
     </footer>

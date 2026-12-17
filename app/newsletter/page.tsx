@@ -34,10 +34,10 @@ export default function NewsletterPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-mist">
+        <p className="text-sm font-semibold text-mist">
           The Newsletter
         </p>
-        <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
+        <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
           Growth, in
           <br />
           your inbox<span className="text-signal">.</span>
@@ -61,8 +61,8 @@ export default function NewsletterPage() {
         <div className="mt-20 border-t border-line">
           {rows.map((r) => (
             <div key={r.n} className="grid gap-3 border-b border-line py-8 sm:grid-cols-[64px_280px_1fr] sm:gap-6">
-              <p className="font-mono text-sm text-signal">{r.n}</p>
-              <h2 className="font-display text-lg font-bold uppercase tracking-tight text-porcelain">
+              <p className="font-display text-sm font-bold text-accent">{r.n}</p>
+              <h2 className="font-display text-lg font-bold tracking-tight text-porcelain">
                 {r.title}
               </h2>
               <p className="max-w-xl text-sm leading-relaxed text-mist">{r.text}</p>
@@ -73,7 +73,7 @@ export default function NewsletterPage() {
 
       <Reveal>
         <div className="mt-20">
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-mist">
+          <p className="text-sm font-semibold text-mist">
             Recent posts — this is what lands in your inbox
           </p>
           <div className="mt-6 border-t border-line">
@@ -83,7 +83,7 @@ export default function NewsletterPage() {
                 href={`/blog/${p.slug}`}
                 className="group grid gap-2 border-b border-line py-6 sm:grid-cols-[140px_1fr] sm:gap-6"
               >
-                <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
+                <p className="text-sm font-semibold text-mist/70">
                   {new Date(p.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
                 </p>
                 <div>

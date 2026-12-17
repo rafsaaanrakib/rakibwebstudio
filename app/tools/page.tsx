@@ -16,8 +16,8 @@ export default function ToolsPage() {
   return (
     <div className="mx-auto max-w-5xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">Free tools</p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
+        <p className="text-sm font-semibold text-mist">Free tools</p>
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
           Useful before we ever talk.
         </h1>
         <p className="mt-6 max-w-prose text-base leading-relaxed text-mist sm:text-lg">

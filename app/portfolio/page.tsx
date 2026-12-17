@@ -7,6 +7,12 @@ export const metadata: Metadata = {
   title: "Portfolio — Rakib Web Studio",
   description:
     "Real work by Rakib Web Studio: a 13-page gym website, an ordering website, booking software and more — with live links where they exist.",
+  openGraph: {
+    title: "Portfolio — Rakib Web Studio",
+    description:
+      "Real work by Rakib Web Studio: a 13-page gym website, an ordering website, booking software and more.",
+    images: [{ url: "/images/case-studies/metro-flex-gym.jpg" }],
+  },
 };
 
 type Card = {
@@ -22,61 +28,61 @@ type Card = {
 const cards: Card[] = [
   {
     name: "Metro Flex Gym",
-    tag: "Fitness · 13-Page Website",
+    tag: "Fitness, 13-page website",
     copy: "Complete website for a 4,200 sq ft gym in Chattogram — membership plans, offers, schedule, gallery and payments, in English and Bangla. Live on its own domain since November 2026, kept current ongoing.",
     image: "/images/case-studies/metro-flex-gym.jpg",
     href: "/work/metro-flex-gym",
-    cta: "Read the case study →",
+    cta: "Read the case study",
   },
   {
     name: "YumCo",
-    tag: "Cafe & Bakery · Ordering Website",
+    tag: "Cafe and bakery, ordering website",
     copy: "Full ordering website for a cafe and bakery — menu, cart, checkout, customer accounts and an admin dashboard where the shop runs its orders, prices and campaigns.",
     image: "/images/case-studies/yumco.jpg",
     href: "https://yumco.pages.dev",
-    cta: "Visit live site →",
+    cta: "Visit live site",
   },
   {
     name: "SlotRakho",
-    tag: "Product · Booking & Queue System",
+    tag: "Product, booking and queue system",
     copy: "My own booking and queue product for salons, clinics and tutors — customers book by QR code, walk-ins and bookings share one live queue, owners run it from a private dashboard.",
     image: "/images/case-studies/slotrakho.jpg",
     href: "https://slotrakho.rakibwebstudio.com",
-    cta: "Visit live site →",
+    cta: "Visit live site",
   },
   {
     name: "Rewiso",
-    tag: "Product · App Design & Launch",
+    tag: "Product, app design and launch",
     copy: "A free spending journal app I founded and launched — helping people see which purchases they regret, and why. Designed, built and marketed end to end.",
     image: "/images/case-studies/rewiso.jpg",
     href: "https://rewiso.vercel.app",
-    cta: "Visit live site →",
+    cta: "Visit live site",
   },
   {
     name: "Fish & Family",
-    tag: "Local Brand · Online Setup & Video",
+    tag: "Local brand, online setup and video",
     copy: "Took a fresh fish delivery business online from zero — Facebook Page, WhatsApp Business and Google Business Profile — plus the product videos that build trust and drive orders.",
     image: "/images/case-studies/fish-and-family.jpg",
     note: "Video work available on request",
   },
   {
     name: "Faisal Iqbal",
-    tag: "Income Tax Lawyer · Google Profile + SEO",
+    tag: "Income tax lawyer, Google profile and SEO",
     copy: "Created his Google Business Profile from zero, verified it by video, and gave the SEO guidance that keeps it ranking — the studio's first 5-star Google review came from this work.",
     image: "/images/case-studies/faisal-iqbal.jpg",
     href: "/work/faisal-iqbal",
-    cta: "Read the case study →",
+    cta: "Read the case study",
   },
   {
     name: "WearZana",
-    tag: "E-commerce · Website, SEO, Ads",
+    tag: "E-commerce, website, SEO and ads",
     copy: "Built the fashion e-commerce store from scratch — responsive storefront, product pages, cart and checkout — then ran its SEO and Facebook ad campaigns.",
     image: "/images/case-studies/wearzana.jpg",
     note: "Past project — store no longer online",
   },
   {
     name: "PeerlessHouse",
-    tag: "Affiliate Marketing · WordPress",
+    tag: "Affiliate marketing, WordPress",
     copy: "Custom WordPress build for an affiliate marketing startup — brand-matched design, affiliate link management, SEO structure and analytics.",
     image: "/images/case-studies/peerlesshouse.jpg",
     note: "No public link",
@@ -87,10 +93,10 @@ export default function PortfolioPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+        <p className="text-sm font-semibold text-mist">
           Rakib Web Studio — Selected Work
         </p>
-        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
+        <h1 className="mt-3 max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
           Work that grows businesses.
         </h1>
         <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
@@ -115,8 +121,8 @@ export default function PortfolioPage() {
             Chat on WhatsApp
           </a>
         </div>
-        <p className="mt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-mist">
-          ★ 5.0 on Google · Every project below is real work, with live links
+        <p className="mt-6 text-sm font-semibold leading-relaxed text-mist">
+          Rated 5.0 on Google. Every project below is real work, with live links where the work is public.
           where they exist
         </p>
       </Reveal>
@@ -131,10 +137,10 @@ export default function PortfolioPage() {
                 alt={`${card.name} — ${card.tag}`}
                 className="aspect-video w-full border border-line object-cover"
               />
-              <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+              <p className="mt-5 text-sm font-semibold text-mist">
                 {card.tag}
               </p>
-              <h2 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-porcelain">
+              <h2 className="mt-2 font-display text-2xl font-extrabold tracking-tight text-porcelain">
                 {card.name}
               </h2>
               <p className="mt-3 max-w-prose text-sm leading-relaxed text-mist sm:text-base">
@@ -146,20 +152,20 @@ export default function PortfolioPage() {
                     href={card.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:text-porcelain"
+                    className="mt-4 inline-block text-sm font-semibold text-accent transition hover:text-porcelain"
                   >
                     {card.cta}
                   </a>
                 ) : (
                   <Link
                     href={card.href}
-                    className="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:text-porcelain"
+                    className="mt-4 inline-block text-sm font-semibold text-accent transition hover:text-porcelain"
                   >
                     {card.cta}
                   </Link>
                 )
               ) : card.note ? (
-                <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
+                <p className="mt-4 text-sm font-semibold text-mist/70">
                   {card.note}
                 </p>
               ) : null}
@@ -175,7 +181,7 @@ export default function PortfolioPage() {
               “Great SEO service with professional guidance and practical
               strategies to improve Google rankings. Highly recommended!”
             </p>
-            <footer className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+            <footer className="mt-5 text-sm font-semibold text-mist">
               Faisal Iqbal — 5.0 on Google
             </footer>
           </blockquote>
@@ -184,15 +190,15 @@ export default function PortfolioPage() {
               href={site.googleProfile}
               target="_blank"
               rel="noopener noreferrer"
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:text-porcelain"
+              className="text-sm font-semibold text-accent transition hover:text-porcelain"
             >
-              Read it on Google →
+              Read it on Google
             </a>
             <Link
               href="/reviews"
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:text-porcelain"
+              className="text-sm font-semibold text-accent transition hover:text-porcelain"
             >
-              Leave a review →
+              Leave a review
             </Link>
           </div>
         </div>
@@ -200,7 +206,7 @@ export default function PortfolioPage() {
 
       <Reveal>
         <div className="mt-20 border border-line bg-panel p-7 sm:mt-24 sm:p-10">
-          <h2 className="font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-4xl">
+          <h2 className="font-display text-3xl font-extrabold tracking-tight text-porcelain sm:text-4xl">
             Your business next?
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist">
@@ -221,7 +227,7 @@ export default function PortfolioPage() {
             </a>
             <a
               href={`mailto:${site.contactEmail}`}
-              className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist transition hover:text-porcelain"
+              className="text-sm font-semibold text-mist transition hover:text-porcelain"
             >
               {site.contactEmail}
             </a>

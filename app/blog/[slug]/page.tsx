@@ -105,14 +105,14 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           <Link href="/blog" className="text-sm font-semibold text-accent hover:text-porcelain">
             ← All articles
           </Link>
-          <p className="mt-8 flex flex-wrap gap-x-5 gap-y-1 font-mono text-xs uppercase tracking-[0.16em] text-mist/70">
+          <p className="mt-8 flex flex-wrap gap-x-5 gap-y-1 text-sm font-semibold text-mist/70">
             <span>
               {new Date(post.date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}
             </span>
             <span>{minutes} min read</span>
             <span>Rakib Ahmed</span>
           </p>
-          <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-5xl">
+          <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-5xl">
             {post.title}
           </h1>
           <p className="mt-5 font-serif text-lg leading-relaxed text-porcelain/85">{post.excerpt}</p>
@@ -129,12 +129,12 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
           {contents.length > 0 && (
             <nav className="mt-10 border border-line p-6">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">
+              <p className="text-sm font-semibold text-porcelain">
                 In this post
               </p>
               <ol className="mt-4 space-y-2.5">
                 {contents.map((c, i) => (
-                  <li key={c.id} className="font-mono text-sm">
+                  <li key={c.id} className="text-sm">
                     <span className="mr-3 text-signal">{String(i + 1).padStart(2, "0")}</span>
                     <a href={`#${c.id}`} className="text-porcelain underline decoration-line underline-offset-4 hover:decoration-signal">
                       {c.label}
@@ -153,7 +153,7 @@ export default function PostPage({ params }: { params: { slug: string } }) {
                   <h2
                     key={i}
                     id={slugify(label)}
-                    className="scroll-mt-24 pt-6 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-porcelain"
+                    className="scroll-mt-24 pt-6 font-display text-2xl font-extrabold leading-tight tracking-tight text-porcelain"
                   >
                     {label}
                   </h2>
@@ -211,13 +211,13 @@ export default function PostPage({ params }: { params: { slug: string } }) {
           </div>
 
           <section className="mt-16 border-t border-line pt-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+            <p className="text-sm font-semibold text-mist">
               Keep reading
             </p>
             <ol className="mt-2">
               {related.map((r, i) => (
                 <li key={r.slug} className="grid grid-cols-[44px_1fr] gap-4 border-b border-line py-5">
-                  <span className="pt-1 font-mono text-sm text-signal">
+                  <span className="pt-1 font-display text-sm font-bold text-accent">
                     {String(i + 1).padStart(2, "0")}
                   </span>
                   <span>
@@ -235,15 +235,15 @@ export default function PostPage({ params }: { params: { slug: string } }) {
 
           <nav className="mt-12 flex items-start justify-between gap-6 border-y border-line py-6">
             <Link href="/blog" className="font-display text-base font-bold text-porcelain hover:text-signal">
-              <span className="mb-2 block font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-mist">
-                ← All posts
+              <span className="mb-2 block text-sm font-semibold text-mist">
+                All posts
               </span>
               Back to the blog
             </Link>
             {next && (
               <Link href={`/blog/${next.slug}`} className="text-right font-display text-base font-bold text-porcelain hover:text-signal">
-                <span className="mb-2 block font-mono text-[11px] font-normal uppercase tracking-[0.18em] text-mist">
-                  Next post →
+                <span className="mb-2 block text-sm font-semibold text-mist">
+                  Next post
                 </span>
                 {next.title}
               </Link>

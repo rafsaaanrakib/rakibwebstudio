@@ -12,7 +12,7 @@ export default function PrivacyPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.16em] text-mint">Privacy</p>
+        <p className="text-sm font-semibold text-mint">Privacy</p>
         <h1 className="mt-3 font-serif text-3xl font-semibold text-porcelain sm:text-4xl">
           Privacy, in plain language
         </h1>
@@ -41,6 +41,12 @@ export default function PrivacyPage() {
             the free website-audit report by email, the same applies: your
             address is used to send that report and the newsletter, and for
             nothing else.
+          </p>
+          <p>
+            This site uses Google Analytics to count visits and see which
+            pages actually help people. It sets cookies in your browser for
+            that measurement. No advertising profiles are built from this
+            website, and the numbers are only ever looked at in aggregate.
           </p>
           <p>
             Questions about privacy: email{" "}

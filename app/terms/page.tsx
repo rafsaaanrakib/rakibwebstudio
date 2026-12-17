@@ -12,7 +12,7 @@ export default function TermsPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="text-sm font-medium uppercase tracking-[0.16em] text-mint">Terms</p>
+        <p className="text-sm font-semibold text-mint">Terms</p>
         <h1 className="mt-3 font-serif text-3xl font-semibold text-porcelain sm:text-4xl">
           Terms, in plain language
         </h1>

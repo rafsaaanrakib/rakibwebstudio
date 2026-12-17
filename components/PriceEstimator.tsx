@@ -85,7 +85,7 @@ export default function PriceEstimator() {
   }, [typeId, pages, addons]);
 
   return (
-    <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div className=" border border-line bg-panel p-6 sm:p-8">
       <h3 className="font-serif text-2xl font-semibold text-porcelain">
         Project Price Estimator
       </h3>
@@ -97,14 +97,14 @@ export default function PriceEstimator() {
 
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <div>
-          <label htmlFor="est-type" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <label htmlFor="est-type" className="text-sm font-semibold text-accent">
             Project type
           </label>
           <select
             id="est-type"
             value={typeId}
             onChange={(e) => setTypeId(e.target.value)}
-            className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+            className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
           >
             {projectTypes.map((t) => (
               <option key={t.id} value={t.id}>
@@ -113,7 +113,7 @@ export default function PriceEstimator() {
             ))}
           </select>
 
-          <label htmlFor="est-pages" className="mt-6 block text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <label htmlFor="est-pages" className="mt-6 block text-sm font-semibold text-accent">
             Pages: {pages}
           </label>
           <input
@@ -128,7 +128,7 @@ export default function PriceEstimator() {
         </div>
 
         <fieldset>
-          <legend className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <legend className="text-sm font-semibold text-accent">
             Monthly growth add-ons
           </legend>
           <div className="mt-2 space-y-2.5">
@@ -149,8 +149,8 @@ export default function PriceEstimator() {
         </fieldset>
       </div>
 
-      <div className="mt-7 rounded-xl bg-night p-5">
-        <p className="text-xs uppercase tracking-[0.14em] text-mist">
+      <div className="mt-7 bg-night p-5">
+        <p className="text-sm font-semibold text-mist">
           Estimated project range (one-time)
         </p>
         <p className="mt-1 font-serif text-3xl font-semibold text-porcelain">
@@ -178,7 +178,7 @@ export default function PriceEstimator() {
           </p>
         ) : (
           <form onSubmit={sendEstimate} className="mt-5" noValidate>
-            <label htmlFor="est-email" className="text-xs uppercase tracking-[0.14em] text-mist">
+            <label htmlFor="est-email" className="text-sm font-semibold text-mist">
               Email my estimate
             </label>
             <div className="mt-2 flex flex-col gap-3 sm:flex-row">

@@ -63,13 +63,13 @@ export default function ContactForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <form onSubmit={onSubmit} className=" border border-line bg-panel p-6 sm:p-8">
       <h2 className="font-serif text-2xl font-semibold text-porcelain">
         Tell me about your project
       </h2>
 
       {status === "sent" ? (
-        <div className="mt-6 rounded-xl border border-mint/40 bg-night p-6">
+        <div className="mt-6 border border-mint/40 bg-night p-6">
           <p className="text-lg font-semibold text-porcelain">Message received ✓</p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
             Thanks{name ? `, ${name}` : ""} — your enquiry is on its way to
@@ -107,7 +107,7 @@ export default function ContactForm() {
         <>
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="cf-name" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-name" className="text-sm font-semibold text-accent">
                 Your name
               </label>
               <input
@@ -115,11 +115,11 @@ export default function ContactForm() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="cf-email" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-email" className="text-sm font-semibold text-accent">
                 Your email
               </label>
               <input
@@ -130,11 +130,11 @@ export default function ContactForm() {
                 placeholder="you@yourbusiness.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="cf-phone" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-phone" className="text-sm font-semibold text-accent">
                 Phone / WhatsApp <span className="normal-case tracking-normal text-mist/70">(optional)</span>
               </label>
               <input
@@ -144,29 +144,29 @@ export default function ContactForm() {
                 placeholder="+1 555 000 0000"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="cf-business" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-business" className="text-sm font-semibold text-accent">
                 Business / website
               </label>
               <input
                 id="cf-business"
                 value={business}
                 onChange={(e) => setBusiness(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="cf-goal" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-goal" className="text-sm font-semibold text-accent">
                 What do you need most?
               </label>
               <select
                 id="cf-goal"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               >
                 <option>A new website</option>
                 <option>More traffic (SEO)</option>
@@ -177,14 +177,14 @@ export default function ContactForm() {
               </select>
             </div>
             <div>
-              <label htmlFor="cf-budget" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-budget" className="text-sm font-semibold text-accent">
                 Budget range
               </label>
               <select
                 id="cf-budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               >
                 <option>Under $800</option>
                 <option>$800–$2,000</option>
@@ -194,7 +194,7 @@ export default function ContactForm() {
               </select>
             </div>
             <div>
-              <label htmlFor="cf-message" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="cf-message" className="text-sm font-semibold text-accent">
                 Anything else?
               </label>
               <textarea
@@ -202,13 +202,13 @@ export default function ContactForm() {
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
           </div>
 
           {status === "error" && (
-            <p className="mt-4 rounded-lg border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+            <p className="mt-4 border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
               That didn't send — please try again, or reach Rakib directly on{" "}
               <a
                 href={whatsappLink(compose())}

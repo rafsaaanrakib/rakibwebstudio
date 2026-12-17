@@ -33,7 +33,7 @@ export default function HookGenerator() {
   }, [topic, audience, seed]);
 
   return (
-    <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div className=" border border-line bg-panel p-6 sm:p-8">
       <h3 className="font-serif text-2xl font-semibold text-porcelain">
         Reel Hook Generator
       </h3>
@@ -44,26 +44,26 @@ export default function HookGenerator() {
 
       <div className="mt-6 grid gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="hook-topic" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <label htmlFor="hook-topic" className="text-sm font-semibold text-accent">
             Your topic
           </label>
           <input
             id="hook-topic"
             value={topic}
             onChange={(e) => setTopic(e.target.value)}
-            className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+            className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
             placeholder="e.g. skincare routine"
           />
         </div>
         <div>
-          <label htmlFor="hook-audience" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+          <label htmlFor="hook-audience" className="text-sm font-semibold text-accent">
             Your audience
           </label>
           <input
             id="hook-audience"
             value={audience}
             onChange={(e) => setAudience(e.target.value)}
-            className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+            className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
             placeholder="e.g. busy mums"
           />
         </div>
@@ -73,7 +73,7 @@ export default function HookGenerator() {
         {hooks.map((h) => (
           <li
             key={h}
-            className="rounded-lg border border-line bg-night px-4 py-3 text-sm font-medium text-porcelain"
+            className=" border border-line bg-night px-4 py-3 text-sm font-medium text-porcelain"
           >
             “{h}”
           </li>

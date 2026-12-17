@@ -35,10 +35,10 @@ export default function ReviewsPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-mist">
+        <p className="text-sm font-semibold text-mist">
           Reviews
         </p>
-        <h1 className="mt-4 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
+        <h1 className="mt-4 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
           Worked together?
           <br />
           Say it in your words<span className="text-signal">.</span>
@@ -55,15 +55,15 @@ export default function ReviewsPage() {
             href={GOOGLE_REVIEW_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="bg-porcelain px-5 py-3 text-sm font-bold uppercase tracking-wide text-night transition hover:bg-signal"
+            className="bg-porcelain px-5 py-3 text-sm font-bold tracking-wide text-night transition hover:bg-signal"
           >
-            Leave a Google review →
+            Leave a Google review
           </a>
           <a
             href={site.googleProfile}
             target="_blank"
             rel="noopener noreferrer"
-            className="border border-line px-5 py-3 text-sm font-bold uppercase tracking-wide text-porcelain transition hover:border-porcelain"
+            className="border border-line px-5 py-3 text-sm font-bold tracking-wide text-porcelain transition hover:border-porcelain"
           >
             See the Google profile
           </a>
@@ -74,8 +74,8 @@ export default function ReviewsPage() {
         <div className="mt-20 border-t border-line">
           {rows.map((r) => (
             <div key={r.n} className="grid gap-3 border-b border-line py-8 sm:grid-cols-[64px_280px_1fr] sm:gap-6">
-              <p className="font-mono text-sm text-signal">{r.n}</p>
-              <h2 className="font-display text-lg font-bold uppercase tracking-tight text-porcelain">
+              <p className="font-display text-sm font-bold text-accent">{r.n}</p>
+              <h2 className="font-display text-lg font-bold tracking-tight text-porcelain">
                 {r.title}
               </h2>
               <p className="max-w-xl text-sm leading-relaxed text-mist">{r.text}</p>
@@ -87,10 +87,10 @@ export default function ReviewsPage() {
       <Reveal>
         <div className="mt-20 grid gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+            <p className="text-sm font-semibold text-mist">
               Client words
             </p>
-            <p className="mt-4 font-mono text-sm text-signal">★ ★ ★ ★ ★ — 5.0 on Google</p>
+            <p className="mt-4 font-display text-sm font-bold text-accent">★ ★ ★ ★ ★ — 5.0 on Google</p>
             <blockquote className="mt-4 max-w-prose border-l-2 border-signal pl-5 font-serif text-xl leading-relaxed text-porcelain">
               “Great SEO service with professional guidance and practical
               strategies to improve Google rankings. Highly recommended!”

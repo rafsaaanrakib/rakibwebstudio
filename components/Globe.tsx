@@ -239,7 +239,7 @@ export default function Globe() {
       {/* Atmosphere glow behind the sphere */}
       <div className="pointer-events-none absolute inset-[4%] rounded-full bg-[radial-gradient(circle_at_50%_45%,rgba(70,120,230,0.28),rgba(10,10,11,0)_68%)] blur-2xl" />
       <canvas ref={canvasRef} className="relative block" />
-      <p className="pointer-events-none mt-3 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-mist/70">
+      <p className="pointer-events-none mt-3 text-center text-sm font-semibold text-mist/70">
         Drag to spin the world
       </p>
     </div>

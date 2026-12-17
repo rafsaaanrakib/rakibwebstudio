@@ -44,7 +44,7 @@ export default function ReviewForm() {
   }
 
   return (
-    <form onSubmit={onSubmit} className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <form onSubmit={onSubmit} className=" border border-line bg-panel p-6 sm:p-8">
       <h2 className="font-serif text-2xl font-semibold text-porcelain">
         Write a testimonial here
       </h2>
@@ -55,7 +55,7 @@ export default function ReviewForm() {
       </p>
 
       {status === "sent" ? (
-        <div className="mt-6 rounded-xl border border-mint/40 bg-night p-6">
+        <div className="mt-6 border border-mint/40 bg-night p-6">
           <p className="text-lg font-semibold text-porcelain">Thank you{name ? `, ${name}` : ""} ✓</p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
             Your words are on their way to Rakib. He will check them and get in
@@ -79,7 +79,7 @@ export default function ReviewForm() {
         <>
           <div className="mt-6 space-y-4">
             <div>
-              <label htmlFor="rf-name" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="rf-name" className="text-sm font-semibold text-accent">
                 Your name
               </label>
               <input
@@ -87,22 +87,22 @@ export default function ReviewForm() {
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="rf-business" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="rf-business" className="text-sm font-semibold text-accent">
                 Business / website
               </label>
               <input
                 id="rf-business"
                 value={business}
                 onChange={(e) => setBusiness(e.target.value)}
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <div>
-              <label htmlFor="rf-words" className="text-xs font-medium uppercase tracking-[0.14em] text-accent">
+              <label htmlFor="rf-words" className="text-sm font-semibold text-accent">
                 Your words
               </label>
               <textarea
@@ -112,7 +112,7 @@ export default function ReviewForm() {
                 value={words}
                 onChange={(e) => setWords(e.target.value)}
                 placeholder="What did Rakib build or run for you, and what changed?"
-                className="mt-2 w-full rounded-lg border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
+                className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
               />
             </div>
             <label className="flex items-start gap-3 text-sm leading-relaxed text-mist">
@@ -130,7 +130,7 @@ export default function ReviewForm() {
           </div>
 
           {status === "error" && (
-            <p className="mt-4 rounded-lg border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+            <p className="mt-4 border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
               That didn&apos;t send — please try again, or leave a Google review
               using the button above instead.
             </p>

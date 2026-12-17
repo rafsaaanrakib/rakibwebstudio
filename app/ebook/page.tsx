@@ -93,10 +93,10 @@ export default function EbookPage() {
       <section className="mx-auto max-w-6xl px-6 pb-20 pt-16 sm:pt-24">
         <div className="grid items-center gap-14 lg:grid-cols-[1.1fr_0.9fr]">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
-              The Book — by Rakib Ahmed
+            <p className="text-sm font-semibold text-mist">
+              The book, by Rakib Ahmed
             </p>
-            <h1 className="mt-4 font-display text-5xl font-extrabold uppercase leading-[0.98] tracking-tight text-porcelain sm:text-6xl">
+            <h1 className="mt-4 font-display text-5xl font-extrabold leading-[0.98] tracking-tight text-porcelain sm:text-6xl">
               Website to Customers<span className="text-signal">.</span>
             </h1>
             <p className="mt-5 font-serif text-xl italic leading-snug text-porcelain/85 sm:text-2xl">
@@ -115,12 +115,12 @@ export default function EbookPage() {
                 href={buyHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-accent px-7 py-3.5 font-display text-sm font-bold uppercase tracking-wide text-night transition hover:bg-porcelain"
+                className="bg-accent px-7 py-3.5 font-display text-sm font-bold tracking-wide text-night transition hover:bg-porcelain"
               >
                 Get the book — $11.99
               </a>
-              <p className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
-                35 pages · 14 chapters · PDF + worksheets
+              <p className="text-sm font-semibold text-mist">
+                35 pages, 14 chapters, PDF and worksheets
               </p>
             </div>
             <p className="mt-4 max-w-prose text-sm leading-relaxed text-mist/80">
@@ -136,14 +136,14 @@ export default function EbookPage() {
           {/* CSS book cover */}
           <Reveal delay={0.12}>
             <div className="relative mx-auto w-full max-w-sm [perspective:1200px]">
-              <div className="relative aspect-[3/4] rotate-[-2deg] border border-line bg-panel shadow-[30px_40px_80px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:rotate-0">
+              <div className="relative aspect-[3/4] rotate-[-2deg] border border-line bg-panel shadow-[24px_32px_64px_rgba(22,19,14,0.18)] transition-transform duration-500 hover:rotate-0">
                 <div className="absolute inset-y-0 left-0 w-[10px] bg-gradient-to-r from-black/60 to-transparent" />
                 <div className="flex h-full flex-col justify-between p-8 sm:p-10">
                   <div>
-                    <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-mist">
+                    <p className="text-sm font-semibold text-mist">
                       Rakib Web Studio
                     </p>
-                    <div className="mt-10 font-display text-[42px] font-extrabold uppercase leading-[0.95] tracking-tight text-porcelain sm:text-5xl">
+                    <div className="mt-10 font-display text-[42px] font-extrabold leading-[0.95] tracking-tight text-porcelain sm:text-5xl">
                       Website
                       <br />
                       to
@@ -156,15 +156,15 @@ export default function EbookPage() {
                     </p>
                   </div>
                   <div>
-                    <p className="font-display text-sm font-bold uppercase tracking-[0.2em] text-porcelain">
+                    <p className="font-display text-sm font-bold tracking-[0.2em] text-porcelain">
                       Rakib Ahmed
                     </p>
-                    <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.2em] text-mist">
-                      Get found · Get trusted · Get chosen
+                    <p className="mt-1.5 text-sm font-semibold text-mist">
+                      Get found. Get trusted. Get chosen.
                     </p>
                   </div>
                 </div>
-                <div className="absolute -right-3 top-8 bg-signal px-3 py-2 font-display text-sm font-extrabold uppercase tracking-wide text-night">
+                <div className="absolute -right-3 top-8 bg-signal px-3 py-2 font-display text-sm font-extrabold tracking-wide text-night">
                   $11.99
                 </div>
               </div>
@@ -178,17 +178,17 @@ export default function EbookPage() {
             {["Visitor", "Interested Lead", "Trusting Prospect", "Paying Client"].map(
               (stage, i) => (
                 <div key={stage} className="bg-night px-6 py-5">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+                  <p className="text-sm font-semibold text-mist">
                     Stage {String(i + 1).padStart(2, "0")}
                   </p>
-                  <p className="mt-2 font-display text-base font-bold uppercase tracking-wide text-porcelain">
+                  <p className="mt-2 font-display text-base font-bold tracking-wide text-porcelain">
                     {stage}
                   </p>
                 </div>
               )
             )}
           </div>
-          <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
+          <p className="mt-4 text-sm font-semibold text-mist/70">
             Every chapter maps to one stage of this path
           </p>
         </Reveal>
@@ -202,7 +202,7 @@ export default function EbookPage() {
               “A website doesn&apos;t need to be beautiful to sell. It needs to
               be clear, trustworthy, and connected to a follow-up system.”
             </p>
-            <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+            <p className="mt-6 text-sm font-semibold text-mist">
               From Chapter 1 — Why Most Websites Don&apos;t Sell
             </p>
           </Reveal>
@@ -213,8 +213,8 @@ export default function EbookPage() {
       <section className="border-t border-line">
         <div className="mx-auto max-w-6xl px-6 py-20 sm:py-24">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">Who it&apos;s for</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-4xl">
+            <p className="text-sm font-semibold text-mist">Who it&apos;s for</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-porcelain sm:text-4xl">
               Written for owners, not marketers.
             </h2>
           </Reveal>
@@ -222,7 +222,7 @@ export default function EbookPage() {
             {audience.map((item, i) => (
               <Reveal key={item} delay={i * 0.05}>
                 <div className="grid gap-2 border-t border-line py-6 sm:grid-cols-[4rem_1fr] sm:gap-6">
-                  <span className="font-mono text-sm text-mist/70">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm font-bold text-mist">{String(i + 1).padStart(2, "0")}</span>
                   <p className="max-w-prose text-base leading-relaxed text-porcelain/90">{item}</p>
                 </div>
               </Reveal>
@@ -237,8 +237,8 @@ export default function EbookPage() {
           <Reveal>
             <div className="flex flex-wrap items-end justify-between gap-6">
               <div>
-                <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">What&apos;s inside</p>
-                <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-4xl">
+                <p className="text-sm font-semibold text-mist">What&apos;s inside</p>
+                <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-porcelain sm:text-4xl">
                   14 chapters. One system.
                 </h2>
               </div>
@@ -252,9 +252,9 @@ export default function EbookPage() {
             {chapters.map((c, i) => (
               <Reveal key={c.n} delay={(i % 2) * 0.05}>
                 <div className="grid gap-1 border-t border-line py-5 sm:grid-cols-[3.5rem_1fr] sm:gap-4">
-                  <span className="font-mono text-sm text-mist/70">{c.n}</span>
+                  <span className="font-display text-sm font-bold text-mist">{c.n}</span>
                   <div>
-                    <h3 className="font-display text-[15px] font-bold uppercase tracking-wide text-porcelain">
+                    <h3 className="font-display text-[15px] font-bold tracking-wide text-porcelain">
                       {c.title}
                     </h3>
                     <p className="mt-1 text-sm leading-relaxed text-mist">{c.note}</p>
@@ -266,10 +266,10 @@ export default function EbookPage() {
 
           <Reveal delay={0.08} className="mt-14">
             <div className="border border-line bg-panel px-7 py-8 sm:px-10">
-              <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+              <p className="text-sm font-semibold text-mist">
                 Included in the appendix
               </p>
-              <h3 className="mt-3 font-display text-xl font-extrabold uppercase tracking-tight text-porcelain">
+              <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-porcelain">
                 Worksheets &amp; templates — not just reading
               </h3>
               <ul className="mt-5 grid gap-x-10 gap-y-2.5 text-sm text-porcelain/90 sm:grid-cols-2">
@@ -293,8 +293,8 @@ export default function EbookPage() {
       <section className="border-t border-line">
         <div className="mx-auto max-w-4xl px-6 py-20 sm:py-24">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">Read the first chapter free</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-4xl">
+            <p className="text-sm font-semibold text-mist">Read the first chapter free</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-porcelain sm:text-4xl">
               Chapter 1 — Why Most Websites Don&apos;t Sell
             </h2>
             <p className="mt-5 max-w-prose text-base leading-relaxed text-mist">
@@ -316,7 +316,7 @@ export default function EbookPage() {
             ].map((p, i) => (
               <Reveal key={p.n} delay={i * 0.04}>
                 <div className="border-t border-line pt-6">
-                  <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">{p.n}</p>
+                  <p className="text-sm font-semibold text-mist">{p.n}</p>
                   <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-porcelain">{p.title}</h3>
                   <p className="mt-2 max-w-prose text-base leading-relaxed text-mist">{p.body}</p>
                 </div>
@@ -330,7 +330,7 @@ export default function EbookPage() {
                 “A website doesn&apos;t need to be beautiful to sell. It needs
                 to be clear, trustworthy, and connected to a follow-up system.”
               </p>
-              <footer className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+              <footer className="mt-4 text-sm font-semibold text-mist">
                 Key idea — Chapter 1
               </footer>
             </blockquote>
@@ -346,7 +346,7 @@ export default function EbookPage() {
                 "Paying Client — they take action and buy or book",
               ].map((s, i) => (
                 <li key={s} className="flex gap-3 text-base leading-relaxed text-mist">
-                  <span className="font-mono text-sm text-signal">{String(i + 1).padStart(2, "0")}</span>
+                  <span className="font-display text-sm font-bold text-accent">{String(i + 1).padStart(2, "0")}</span>
                   <span>{s}</span>
                 </li>
               ))}
@@ -359,7 +359,7 @@ export default function EbookPage() {
             </p>
 
             <div className="mt-10 border border-line bg-panel p-7">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-porcelain">Action step</p>
+              <p className="text-sm font-semibold text-porcelain">Action step</p>
               <p className="mt-3 max-w-prose text-base leading-relaxed text-mist">
                 Open your current website (or picture the one you&apos;re about
                 to build). Time yourself for 10 seconds — that&apos;s roughly
@@ -370,7 +370,7 @@ export default function EbookPage() {
               </p>
             </div>
 
-            <p className="mt-10 text-center font-mono text-[11px] uppercase tracking-[0.18em] text-mist">
+            <p className="mt-10 text-center text-sm font-semibold text-mist">
               Liked the first chapter? The other 13 are in the book.
             </p>
             <div className="mt-5 text-center">
@@ -378,7 +378,7 @@ export default function EbookPage() {
                 href={buyHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block bg-accent px-8 py-4 font-display text-sm font-bold uppercase tracking-wide text-night transition hover:bg-porcelain"
+                className="inline-block bg-accent px-8 py-4 font-display text-sm font-bold tracking-wide text-night transition hover:bg-porcelain"
               >
                 Get the book — $11.99
               </a>
@@ -391,14 +391,14 @@ export default function EbookPage() {
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-16 px-6 py-20 sm:py-24 lg:grid-cols-[0.9fr_1.1fr]">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">About the author</p>
-            <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain">
+            <p className="text-sm font-semibold text-mist">About the author</p>
+            <h2 className="mt-3 font-display text-3xl font-extrabold tracking-tight text-porcelain">
               Rakib Ahmed
             </h2>
             <p className="mt-5 max-w-prose text-base leading-relaxed text-mist">
               I help businesses around the world get found, trusted and chosen
               online — through websites, content strategy and social growth.
-              I built ZANA&apos;s e-commerce store from scratch and run its
+              I built ZANA&apos;s e-commerce store from scratch and ran its
               SEO and ads, and I&apos;ve turned the system behind that work
               into this book: simple, practical, and built to be applied the
               same week you read it.
@@ -414,11 +414,11 @@ export default function EbookPage() {
           </Reveal>
 
           <Reveal delay={0.08}>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">Questions</p>
+            <p className="text-sm font-semibold text-mist">Questions</p>
             <div className="mt-3">
               {faqs.map((f) => (
                 <div key={f.q} className="border-t border-line py-6">
-                  <h3 className="font-display text-[15px] font-bold uppercase tracking-wide text-porcelain">
+                  <h3 className="font-display text-[15px] font-bold tracking-wide text-porcelain">
                     {f.q}
                   </h3>
                   <p className="mt-2 max-w-prose text-sm leading-relaxed text-mist">{f.a}</p>
@@ -433,10 +433,10 @@ export default function EbookPage() {
       <section className="border-t border-line bg-panel">
         <div className="mx-auto max-w-6xl px-6 py-20 text-center sm:py-24">
           <Reveal>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+            <p className="text-sm font-semibold text-mist">
               Website to Customers — the ebook
             </p>
-            <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-5xl">
+            <h2 className="mx-auto mt-4 max-w-3xl font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-5xl">
               Your website should be your hardest-working salesperson.
             </h2>
             <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-mist">
@@ -447,12 +447,12 @@ export default function EbookPage() {
               href={buyHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-9 inline-block bg-accent px-8 py-4 font-display text-sm font-bold uppercase tracking-wide text-night transition hover:bg-porcelain"
+              className="mt-9 inline-block bg-accent px-8 py-4 font-display text-sm font-bold tracking-wide text-night transition hover:bg-porcelain"
             >
               Get the book — $11.99
             </a>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
-              PDF · Delivered by email · Works on any device
+            <p className="mt-4 text-sm font-semibold text-mist/70">
+              PDF, delivered by email, works on any device
             </p>
           </Reveal>
         </div>

@@ -44,8 +44,8 @@ export default function PlatformPage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
       />
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">Platform</p>
-        <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
+        <p className="text-sm font-semibold text-mist">Platform</p>
+        <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">
           WordPress or custom-built. The platform is chosen for your business.
         </h1>
         <p className="mt-6 max-w-prose text-base leading-relaxed text-mist sm:text-lg">
@@ -121,7 +121,7 @@ export default function PlatformPage() {
 
         <div className="mt-14 flex flex-wrap gap-4">
           <Link href="/contact" className="bg-accent px-6 py-3 text-sm font-semibold text-night transition hover:bg-porcelain">
-            Start a project →
+            Start a project
           </Link>
           <a
             href={whatsappLink("Hi Rakib, I'd like to talk about the right platform for my website.")}

@@ -40,24 +40,24 @@ export default function Routes() {
       {routes.map((r, i) => (
         <Reveal key={r.name} delay={Math.min(i * 0.04, 0.12)}>
           <div className="grid gap-3 border-b border-line py-8 sm:grid-cols-[64px_1fr_1.1fr] sm:gap-6">
-            <span className="font-mono text-xs text-mist">{r.n}</span>
+            <span className="text-sm font-semibold text-mist">{r.n}</span>
             <div>
-              <h3 className="font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-4xl">
+              <h3 className="font-display text-3xl font-extrabold tracking-tight text-porcelain sm:text-4xl">
                 {r.name}
               </h3>
-              <p className="mt-2 font-mono text-[11px] uppercase tracking-[0.18em] text-porcelain">
+              <p className="mt-2 text-sm font-semibold text-porcelain">
                 {r.price}
               </p>
               <div className="mt-4 flex flex-wrap gap-5">
                 <Link
                   href="/contact"
-                  className="font-display text-sm font-bold uppercase tracking-wide text-porcelain underline decoration-line underline-offset-8 hover:decoration-porcelain"
+                  className="font-display text-sm font-bold tracking-wide text-porcelain underline decoration-line underline-offset-8 hover:decoration-porcelain"
                 >
-                  Start here →
+                  Start here
                 </Link>
                 <Link
                   href="/tools"
-                  className="font-display text-sm font-bold uppercase tracking-wide text-mist underline decoration-line underline-offset-8 hover:text-porcelain hover:decoration-porcelain"
+                  className="font-display text-sm font-bold tracking-wide text-mist underline decoration-line underline-offset-8 hover:text-porcelain hover:decoration-porcelain"
                 >
                   Estimate it first
                 </Link>
@@ -71,7 +71,7 @@ export default function Routes() {
         </Reveal>
       ))}
       <Reveal>
-        <p className="mt-6 font-mono text-[11px] uppercase tracking-[0.16em] text-mist/70">
+        <p className="mt-6 text-sm font-semibold text-mist/70">
           Starting-from planning figures — the same anchors the estimator
           uses. Your exact quote is confirmed on a short call, before any
           work starts. No surprises.

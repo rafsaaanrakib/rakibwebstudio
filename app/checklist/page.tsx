@@ -70,7 +70,7 @@ const leaks = [
 
 const scores = [
   { range: "5 solid", text: "Your bucket holds water. Spend on traffic — it will convert." },
-  { range: "3–4 solid", text: "Fix the leaks in order (1 → 5). Each fix makes every future visitor worth more." },
+  { range: "3–4 solid", text: "Fix the leaks in order (1 5). Each fix makes every future visitor worth more." },
   { range: "0–2 solid", text: "Don't buy another ad or redesign yet. The leaks are costing you more than traffic would earn." },
 ];
 
@@ -78,8 +78,8 @@ export default function ChecklistPage() {
   return (
     <div className="mx-auto max-w-3xl px-6 py-16 sm:py-24">
       <Reveal>
-        <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-mist">
-          Free checklist · Rakib Web Studio
+        <p className="text-sm font-semibold text-mist">
+          Free checklist from Rakib Web Studio
         </p>
         <h1 className="mt-4 font-serif text-3xl font-semibold leading-tight text-porcelain sm:text-[2.6rem]">
           The 5 Leaks Checklist — check your website in 10 minutes
@@ -99,7 +99,7 @@ export default function ChecklistPage() {
       {leaks.map((leak) => (
         <Reveal key={leak.n}>
           <section className="mt-12 border-t border-line pt-8">
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-signal">
+            <p className="text-sm font-semibold text-signal">
               Leak {leak.n}
             </p>
             <h2 className="mt-2 font-serif text-2xl font-semibold text-porcelain">{leak.title}</h2>
@@ -113,7 +113,7 @@ export default function ChecklistPage() {
               ))}
             </ul>
             <p className="mt-5 border border-line bg-panel px-5 py-4 text-sm leading-relaxed text-porcelain">
-              <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-mist">Fix first if leaking — </span>
+              <span className="text-sm font-semibold text-mist">Fix first if leaking — </span>
               {leak.fix}
             </p>
           </section>
@@ -126,7 +126,7 @@ export default function ChecklistPage() {
           <div className="mt-5 space-y-3">
             {scores.map((s) => (
               <p key={s.range} className="flex flex-col gap-1 text-base leading-relaxed text-mist sm:flex-row sm:gap-4">
-                <span className="shrink-0 font-mono text-sm uppercase tracking-[0.14em] text-porcelain sm:w-24">{s.range}</span>
+                <span className="shrink-0 font-display text-sm font-bold text-accent sm:w-24">{s.range}</span>
                 <span>{s.text}</span>
               </p>
             ))}

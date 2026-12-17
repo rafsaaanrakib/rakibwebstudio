@@ -65,7 +65,7 @@ export default function AuditChecklist() {
         : "Your website is working far below its potential. The good news: these are the fastest fixes with the biggest payoff.";
 
   return (
-    <div className="rounded-2xl border border-line bg-panel p-6 sm:p-8">
+    <div className=" border border-line bg-panel p-6 sm:p-8">
       <h3 className="font-serif text-2xl font-semibold text-porcelain">
         Instant Website Audit — Self-Check
       </h3>
@@ -78,7 +78,7 @@ export default function AuditChecklist() {
         {questions.map((q, i) => (
           <label
             key={q}
-            className="flex cursor-pointer items-start gap-3 rounded-lg border border-line bg-night px-4 py-3 text-sm text-mist"
+            className="flex cursor-pointer items-start gap-3 border border-line bg-night px-4 py-3 text-sm text-mist"
           >
             <input
               type="checkbox"
@@ -93,8 +93,8 @@ export default function AuditChecklist() {
         ))}
       </div>
 
-      <div className="mt-6 rounded-xl bg-night p-5">
-        <p className="text-xs uppercase tracking-[0.14em] text-mist">
+      <div className="mt-6 bg-night p-5">
+        <p className="text-sm font-semibold text-mist">
           Your score: {score} / {questions.length}
           {answered < questions.length ? " (keep ticking)" : ""}
         </p>
@@ -115,7 +115,7 @@ export default function AuditChecklist() {
               </p>
             ) : (
               <form onSubmit={sendReport} className="mt-5" noValidate>
-                <label htmlFor="audit-email" className="text-xs uppercase tracking-[0.14em] text-mist">
+                <label htmlFor="audit-email" className="text-sm font-semibold text-mist">
                   Email me this report
                 </label>
                 <div className="mt-2 flex flex-col gap-3 sm:flex-row">

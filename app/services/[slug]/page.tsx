@@ -50,22 +50,22 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <Link href="/services" className="text-sm font-semibold text-accent hover:text-porcelain">
           ← All services
         </Link>
-        <h1 className="mt-6 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">{service.title}</h1>
+        <h1 className="mt-6 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">{service.title}</h1>
         <p className="mt-5 max-w-prose font-serif text-xl leading-relaxed text-porcelain/90">{service.copy}</p>
         <p className="mt-6 max-w-prose text-base leading-relaxed text-mist">{service.details}</p>
 
-        <div className="mt-8 rounded-2xl border border-mint/30 bg-panel p-6">
-          <p className="text-xs font-medium uppercase tracking-[0.16em] text-mint">Role in your growth</p>
+        <div className="mt-8 border border-mint/30 bg-panel p-6">
+          <p className="text-sm font-semibold text-mint">Role in your growth</p>
           <p className="mt-2 text-sm leading-relaxed text-porcelain">{service.growthRole}</p>
         </div>
 
         <div className="mt-8 grid gap-px border border-line bg-line sm:grid-cols-2">
           <div className="bg-panel p-6">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-mist/70">Starting price</p>
+            <p className="text-sm font-semibold text-mist/70">Starting price</p>
             <p className="mt-2 font-display text-2xl font-bold tracking-tight text-porcelain">{service.startingPrice}</p>
           </div>
           <div className="bg-panel p-6">
-            <p className="text-xs font-medium uppercase tracking-[0.16em] text-mist/70">Timeline</p>
+            <p className="text-sm font-semibold text-mist/70">Timeline</p>
             <p className="mt-2 text-sm leading-relaxed text-porcelain">{service.timeline}</p>
           </div>
         </div>
@@ -86,7 +86,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
             WordPress or custom-built — the platform is chosen for your
             business, and you own the site and all logins.{" "}
             <Link href="/platform" className="font-semibold text-porcelain underline decoration-line underline-offset-4 hover:decoration-porcelain">
-              How the platform is chosen →
+              How the platform is chosen
             </Link>
           </p>
         )}
@@ -122,19 +122,19 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
       {(relatedProject || relatedPost) && (
         <div className="mt-16 grid gap-5 sm:grid-cols-2">
           {relatedProject && (
-            <Link href={`/work/${relatedProject.slug}`} className="group block rounded-2xl border border-line bg-panel p-6 transition hover:border-accent/60">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">Case study</p>
-              <p className="mt-3 font-display text-xl font-bold uppercase tracking-tight text-porcelain group-hover:text-accent">{relatedProject.name}</p>
+            <Link href={`/work/${relatedProject.slug}`} className="group block border border-line bg-panel p-6 transition hover:border-accent/60">
+              <p className="text-sm font-semibold text-mist">Case study</p>
+              <p className="mt-3 font-display text-xl font-bold tracking-tight text-porcelain group-hover:text-accent">{relatedProject.name}</p>
               <p className="mt-2 text-sm leading-relaxed text-mist">{relatedProject.outcome}</p>
-              <p className="mt-4 font-display text-sm font-bold uppercase tracking-wide text-porcelain">Read the case study →</p>
+              <p className="mt-4 font-display text-sm font-bold tracking-wide text-porcelain">Read the case study</p>
             </Link>
           )}
           {relatedPost && (
-            <Link href={`/blog/${relatedPost.slug}`} className="group block rounded-2xl border border-line bg-panel p-6 transition hover:border-accent/60">
-              <p className="font-mono text-[11px] uppercase tracking-[0.22em] text-mist">From the journal</p>
+            <Link href={`/blog/${relatedPost.slug}`} className="group block border border-line bg-panel p-6 transition hover:border-accent/60">
+              <p className="text-sm font-semibold text-mist">From the journal</p>
               <p className="mt-3 font-display text-xl font-bold tracking-tight text-porcelain group-hover:text-accent">{relatedPost.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-mist">{relatedPost.excerpt}</p>
-              <p className="mt-4 font-display text-sm font-bold uppercase tracking-wide text-porcelain">Read the article →</p>
+              <p className="mt-4 font-display text-sm font-bold tracking-wide text-porcelain">Read the article</p>
             </Link>
           )}
         </div>
@@ -148,7 +148,7 @@ export default function ServicePage({ params }: { params: { slug: string } }) {
         <h2 className="font-serif text-xl font-semibold text-porcelain">Works even better combined with</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-3">
           {others.map((s) => (
-            <Link key={s.slug} href={`/services/${s.slug}`} className="rounded-xl border border-line bg-panel p-5 hover:border-accent/60">
+            <Link key={s.slug} href={`/services/${s.slug}`} className=" border border-line bg-panel p-5 hover:border-accent/60">
               <p className="font-serif text-base font-semibold text-porcelain">{s.title}</p>
               <p className="mt-1.5 text-xs leading-relaxed text-mist">{s.copy}</p>
             </Link>

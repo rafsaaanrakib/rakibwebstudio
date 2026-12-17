@@ -14,7 +14,7 @@ const experience = [
     role: "Digital Marketing & Facebook Ads Manager, SEO Specialist, Website Manager",
     org: "ZANA (WearZana.com)",
     time: "Nov 2025 — Present",
-    copy: "Run all digital marketing for ZANA's e-commerce brand: Facebook ad campaigns, SEO strategy, and day-to-day site management for wearzana.com — improving traffic, rankings, and uptime.",
+    copy: "Ran digital marketing for ZANA's e-commerce brand: Facebook ad campaigns, SEO strategy, and day-to-day site management, improving traffic and rankings.",
   },
   {
     role: "Web Developer",
@@ -59,7 +59,7 @@ export default function AboutPage() {
     <div className="mx-auto max-w-4xl px-6 py-16 sm:py-24">
       <Reveal>
         <div className="grid items-start gap-10 sm:grid-cols-[0.85fr_1.15fr]">
-          <div className="overflow-hidden rounded-3xl border border-line">
+          <div className="overflow-hidden border border-line">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/images/rakib-about.jpg"
@@ -68,8 +68,8 @@ export default function AboutPage() {
             />
           </div>
           <div>
-            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">About</p>
-            <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[1.05] tracking-tight text-porcelain sm:text-5xl">
+            <p className="text-sm font-semibold text-mist">About</p>
+            <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-porcelain sm:text-5xl">
               I build the whole growth system, not just one piece of it.
             </h1>
             <p className="mt-6 text-base leading-relaxed text-mist">
@@ -96,12 +96,12 @@ export default function AboutPage() {
       <Reveal delay={0.1} className="mt-20">
         <div className="flex items-end justify-between gap-6 border-b border-line pb-4">
           <h2 className="font-serif text-2xl font-semibold text-porcelain">Experience</h2>
-          <span className="text-xs uppercase tracking-[0.16em] text-mist/50">Selected timeline</span>
+          <span className="text-sm font-semibold text-mist/50">Selected timeline</span>
         </div>
         <div className="mt-8 space-y-8">
           {experience.map((e) => (
             <div key={`${e.org}-${e.time}`} className="grid gap-3 border-b border-line pb-8 sm:grid-cols-[9rem_1fr] sm:gap-8">
-              <p className="text-xs uppercase tracking-wide text-mist/70">{e.time}</p>
+              <p className="text-xs tracking-wide text-mist/70">{e.time}</p>
               <div>
                 <p className="text-sm text-mint">{e.org}</p>
                 <h3 className="mt-1 font-serif text-lg font-semibold text-porcelain">{e.role}</h3>

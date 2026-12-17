@@ -9,16 +9,16 @@ export default function ReviewQuote() {
         “Great SEO service with professional guidance and practical strategies
         to improve Google rankings. Highly recommended!”
       </p>
-      <footer className="mt-4 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
-        Faisal Iqbal — Income Tax Lawyer · 5 stars on Google
+      <footer className="mt-4 text-sm font-semibold text-mist">
+        Faisal Iqbal, income tax lawyer. Five stars on Google.
       </footer>
       <a
         href={site.googleProfile}
         target="_blank"
         rel="noopener noreferrer"
-        className="mt-3 inline-block font-display text-sm font-bold uppercase tracking-wide text-porcelain underline decoration-line underline-offset-8 hover:decoration-porcelain"
+        className="mt-3 inline-block font-display text-sm font-bold tracking-wide text-porcelain underline decoration-line underline-offset-8 hover:decoration-porcelain"
       >
-        See it on Google →
+        See it on Google
       </a>
     </blockquote>
   );

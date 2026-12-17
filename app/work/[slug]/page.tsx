@@ -31,21 +31,20 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <Link href="/work" className="text-sm font-semibold text-accent hover:text-porcelain">
           ← All work
         </Link>
-        <p className="mt-8 text-xs uppercase tracking-[0.16em] text-mint">{project.tag}</p>
-        <h1 className="mt-3 font-display text-4xl font-extrabold uppercase leading-[1.02] tracking-tight text-porcelain sm:text-6xl">{project.name}</h1>
+        <p className="mt-8 text-sm font-semibold text-mint">{project.tag}</p>
+        <h1 className="mt-3 font-display text-4xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-6xl">{project.name}</h1>
         <p className="mt-5 max-w-prose font-serif text-xl leading-relaxed text-porcelain/90">{project.result}</p>
 
         {/* Outcome strip — the result before the story (gap fix, 2026-10-24) */}
         <div className="mt-9 border-y border-line py-6">
-          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">The outcome</p>
-          <p className="mt-3 font-display text-2xl font-extrabold uppercase leading-tight tracking-tight text-porcelain sm:text-3xl">
+          <p className="text-sm font-semibold text-mist">The outcome</p>
+          <p className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-porcelain sm:text-3xl">
             {project.outcome}
           </p>
-          <p className="mt-4 flex flex-wrap gap-x-3 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-mist">
-            {project.outcomePoints.map((pt, i) => (
-              <span key={pt}>
+          <p className="mt-4 flex flex-wrap gap-x-3 gap-y-2 text-sm font-semibold text-mist">
+            {project.outcomePoints.map((pt) => (
+              <span key={pt} className="border border-line px-3 py-1.5">
                 {pt}
-                {i < project.outcomePoints.length - 1 && <span className="ml-3 text-signal">·</span>}
               </span>
             ))}
           </p>
@@ -73,7 +72,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
               loop
               playsInline
             />
-            <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.18em] text-mist/70">
+            <p className="mt-3 text-sm font-semibold text-mist/70">
               Watch the walkthrough
             </p>
           </>
@@ -84,7 +83,7 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <h2 className="mt-12 font-serif text-2xl font-semibold text-porcelain">Delivered</h2>
         <ul className="mt-5 space-y-2.5">
           {project.deliverables.map((d) => (
-            <li key={d} className="flex gap-3 rounded-lg border border-line bg-panel px-4 py-3 text-sm text-mist">
+            <li key={d} className="flex gap-3 border border-line bg-panel px-4 py-3 text-sm text-mist">
               <span className="text-accent">+</span>
               <span>{d}</span>
             </li>
@@ -116,8 +115,8 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <h2 className="font-serif text-xl font-semibold text-porcelain">More work</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {others.map((p) => (
-            <Link key={p.slug} href={`/work/${p.slug}`} className="rounded-xl border border-line bg-panel p-5 hover:border-accent/60">
-              <p className="text-xs uppercase tracking-[0.14em] text-mint">{p.tag}</p>
+            <Link key={p.slug} href={`/work/${p.slug}`} className=" border border-line bg-panel p-5 hover:border-accent/60">
+              <p className="text-sm font-semibold text-mint">{p.tag}</p>
               <p className="mt-2 font-serif text-lg font-semibold text-porcelain">{p.name}</p>
               <p className="mt-1.5 text-sm leading-relaxed text-mist">{p.copy}</p>
             </Link>
