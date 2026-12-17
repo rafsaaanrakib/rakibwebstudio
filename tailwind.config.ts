@@ -1,24 +1,24 @@
 import type { Config } from "tailwindcss";
 
-// Design system v3 — "editorial monochrome".
-// Near-black neutral base, warm bone text, hairline rules, one signal colour
-// (cyan) used only for a live-status dot and the globe's route markers.
-// Everything else is black, white and warm greys: restraint reads premium.
+// Design system v4 DEMO (dark variant) — "poster".
+// Warm near-black, bone text, burnt orange as identity (Rakib's social
+// poster language brought to the web), huge uppercase display type.
+// Motion borrowed as mechanism from reference study; identity is Rakib's.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        night: "#0A0A0B",
-        panel: "#121214",
-        panel2: "#17171A",
-        line: "rgba(236, 236, 230, 0.13)",
-        porcelain: "#ECECE6",
-        mist: "#C6C2BA",
-        accent: "#E8E6DF",
-        violet: "#A8A8AD",
-        mint: "#B8B4AB",
-        signal: "#38BDF8",
+        night: "#100D0A",
+        panel: "#1A1510",
+        panel2: "#221B14",
+        line: "rgba(240, 233, 220, 0.14)",
+        porcelain: "#F0E9DC",
+        mist: "#B4AA99",
+        accent: "#E4572E",
+        violet: "#8A7F6E",
+        mint: "#E4572E",
+        signal: "#E4572E",
       },
       fontFamily: {
         display: ["var(--font-archivo)", "Helvetica", "Arial", "sans-serif"],
