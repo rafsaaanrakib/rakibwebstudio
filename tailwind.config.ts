@@ -1,24 +1,25 @@
 import type { Config } from "tailwindcss";
 
-// Design system v3 — "editorial monochrome".
-// Near-black neutral base, warm bone text, hairline rules, one signal colour
-// (cyan) used only for a live-status dot and the globe's route markers.
-// Everything else is black, white and warm greys: restraint reads premium.
+// Design system v4 DEMO (merged) — "gallery poster".
+// Gallery light editorial base (photography carries the colour, chrome
+// removed, sentence case) + burnt-orange identity and motion from the
+// dark poster variant. Accent is a deepened burnt orange for AA text on
+// gallery white; the brighter poster orange is reserved for large shapes.
 const config: Config = {
   content: ["./app/**/*.{ts,tsx}", "./components/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        night: "#0A0A0B",
-        panel: "#121214",
-        panel2: "#17171A",
-        line: "rgba(236, 236, 230, 0.13)",
-        porcelain: "#ECECE6",
-        mist: "#C6C2BA",
-        accent: "#E8E6DF",
-        violet: "#A8A8AD",
-        mint: "#B8B4AB",
-        signal: "#38BDF8",
+        night: "#FAFAF7",
+        panel: "#F1EEE5",
+        panel2: "#E9E4D8",
+        line: "rgba(22, 19, 14, 0.14)",
+        porcelain: "#16130E",
+        mist: "#5C554A",
+        accent: "#B8431B",
+        violet: "#6E675C",
+        mint: "#B8431B",
+        signal: "#B8431B",
       },
       fontFamily: {
         display: ["var(--font-archivo)", "Helvetica", "Arial", "sans-serif"],

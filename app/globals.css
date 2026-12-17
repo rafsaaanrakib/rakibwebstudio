@@ -7,8 +7,8 @@ html {
 }
 
 body {
-  background-color: #0a0a0b;
-  color: #ecece6;
+  background-color: #fafaf7;
+  color: #16130e;
 }
 
 a,
@@ -17,8 +17,8 @@ button {
 }
 
 ::selection {
-  background-color: #ecece6;
-  color: #0a0a0b;
+  background-color: #b8431b;
+  color: #fafaf7;
 }
 
 a:focus-visible,
@@ -26,19 +26,17 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #ecece6;
+  outline: 2px solid #b8431b;
   outline-offset: 3px;
 }
 
 /* Soft starfield / glow backdrop used behind the hero globe */
 .hero-glow {
-  background:
-    radial-gradient(700px 420px at 82% 34%, rgba(236, 236, 230, 0.055), transparent 65%),
-    radial-gradient(500px 300px at 12% 8%, rgba(236, 236, 230, 0.03), transparent 60%);
+  background: none;
 }
 
 input[type="range"] {
-  accent-color: #ecece6;
+  accent-color: #b8431b;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -64,11 +62,7 @@ input[type="range"] {
 
 /* Cinematic vignette: edges fall off to the page background */
 .vignette::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(3, 5, 10, 0.55) 100%);
+  content: none;
 }
 
 /* Services marquee band */
@@ -78,4 +72,35 @@ input[type="range"] {
 }
 .marquee-track {
   animation: marquee-x 36s linear infinite;
+}
+
+/* Merged demo: masked headline rise */
+@keyframes rise-in {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+.rise-line {
+  display: block;
+  overflow: hidden;
+}
+.rise-line > span {
+  display: block;
+  animation: rise-in 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Merged demo: rotating badge */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow {
+  animation: spin-slow 16s linear infinite;
+}
+
+/* Merged demo: rotating hero word */
+@keyframes word-in {
+  from { transform: translateY(60%); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+.word-in {
+  animation: word-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
