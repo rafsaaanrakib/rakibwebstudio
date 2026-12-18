@@ -15,7 +15,14 @@ export type WorkItem = {
 
 // Work rows with a cursor-following image preview on fine pointers.
 // Touch layouts get a thumbnail inside each row instead.
-export default function WorkList({ items }: { items: WorkItem[] }) {
+export default function WorkList({
+  items,
+  tone = "dark",
+}: {
+  items: WorkItem[];
+  tone?: "dark" | "light";
+}) {
+  const light = tone === "light";
   const [active, setActive] = useState<number | null>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
   const wrapRef = useRef<HTMLDivElement>(null);
@@ -67,20 +74,19 @@ export default function WorkList({ items }: { items: WorkItem[] }) {
                 className="mb-5 aspect-[16/10] w-full object-cover md:hidden"
               />
               <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">
-                <h3 className="font-display text-3xl font-extrabold tracking-tight text-porcelain transition group-hover:text-accent sm:text-5xl">
+                <h3 className={`font-display text-3xl font-extrabold tracking-tight transition group-hover:text-accent sm:text-5xl ${light ? "text-[#16130E]" : "text-porcelain"}`}>
                   {item.name}
                 </h3>
                 <p className="text-sm font-semibold text-accent">
                   {item.kind}
                 </p>
               </div>
-              <p className="mt-3 max-w-2xl text-base leading-relaxed text-mist">
+              <p className={`mt-3 max-w-2xl text-base leading-relaxed ${light ? "text-[#5C554A]" : "text-mist"}`}>
                 {item.result}
               </p>
             </>
           );
-          const className =
-            "group block border-t border-line py-8 sm:py-10";
+          const className = `group block border-t py-8 sm:py-10 ${light ? "border-[#16130E]/15" : "border-line"}`;
           return item.external ? (
             <a
               key={item.name}
@@ -103,7 +109,7 @@ export default function WorkList({ items }: { items: WorkItem[] }) {
             </Link>
           );
         })}
-        <div className="border-t border-line" />
+        <div className={`border-t ${light ? "border-[#16130E]/15" : "border-line"}`} />
       </div>
     </div>
   );

@@ -7,12 +7,13 @@ import ProcessTabs from "@/components/dark/ProcessTabs";
 import LiveClock from "@/components/dark/LiveClock";
 import FreeAuditForm from "@/components/FreeAuditForm";
 import FaqAccordion from "@/components/FaqAccordion";
-import { site, whatsappLink } from "@/data/site";
+import ChatPill from "@/components/ChatPill";
+import { site } from "@/data/site";
 import type { Metadata } from "next";
 
-// Reference-structure homepage (Rakib's call, 2026-12-18): portrait hero,
-// industry worlds, manifesto, work preview, process widgets, proof, FAQ,
-// free-audit funnel. Identity, content and proof are Rakib's own.
+// Reference design/function copied at Rakib's explicit request
+// (2026-12-18): layout, sections, animations and funnel follow
+// rakibhasaan.com; words, proof, images and identity are Rakib's own.
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -23,7 +24,8 @@ export const metadata: Metadata = {
 const worlds = [
   {
     name: "Gyms and fitness",
-    feature: "Membership plans, offers and joining, without the front-desk bottleneck.",
+    feature:
+      "Membership plans, offers and joining, without the front-desk bottleneck.",
     color: "#E4572E",
   },
   {
@@ -32,7 +34,7 @@ const worlds = [
     color: "#D98E4A",
   },
   {
-    name: "Salons, clinics and tutors",
+    name: "Salons, clinics, tutors",
     feature: "QR booking and one live queue for walk-ins and appointments.",
     color: "#7FB069",
   },
@@ -43,7 +45,8 @@ const worlds = [
   },
   {
     name: "Local services",
-    feature: "Google profile, service pages and one-tap contact from every screen.",
+    feature:
+      "Google profile, service pages and one-tap contact from every screen.",
     color: "#B565D8",
   },
   {
@@ -129,41 +132,60 @@ const faqs = [
   },
 ];
 
+function Eyebrow({
+  index,
+  label,
+  light = false,
+}: {
+  index: string;
+  label: string;
+  light?: boolean;
+}) {
+  return (
+    <p
+      className={`font-mono text-[11px] uppercase tracking-[0.24em] ${
+        light ? "text-[#5C554A]" : "text-mist"
+      }`}
+    >
+      <span className="text-accent">{index}</span>
+      {"  —  "}
+      {label}
+    </p>
+  );
+}
+
 export default function Home() {
   return (
     <>
-      {/* Hero */}
+      {/* Hero: dark, portrait blended right, huge light headline */}
       <section className="relative overflow-hidden">
         <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28">
           <div>
-            <p className="flex items-center gap-2.5 text-sm font-semibold text-mist">
-              <span className="relative flex h-2 w-2">
-                <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
-                <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
-              </span>
-              Available now. <LiveClock />, working worldwide.
+            <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+              Rakib Ahmed — growth partner
             </p>
-            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-7xl lg:text-[5.2rem]">
+            <h1 className="mt-7 font-display text-5xl font-medium leading-[1.04] tracking-tight text-porcelain sm:text-7xl lg:text-[5.4rem]">
               <span className="rise-line">
                 <span style={{ animationDelay: "0.05s" }}>
-                  I build growth systems for
+                  Websites built the way
                 </span>
               </span>
               <span className="rise-line">
-                <span style={{ animationDelay: "0.18s" }}>
+                <span style={{ animationDelay: "0.16s" }}>
                   <RotatingWord
-                    words={["gyms.", "cafes.", "salons.", "clinics.", "shops."]}
+                    words={["gyms", "cafes", "salons", "clinics", "shops"]}
                   />
                   <span className="sr-only">
                     gyms, cafes, salons, clinics and shops
-                  </span>
+                  </span>{" "}
+                  win work.
                 </span>
               </span>
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-relaxed text-mist">
-              Not one template sold to everyone. Your website, search, ads
-              and content built around how your industry actually wins
-              customers.
+              Most designers sell one website to everyone. I build the
+              system your industry actually wins customers with: website,
+              search, ads and content, connected.
             </p>
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
               <Link
@@ -199,7 +221,7 @@ export default function Home() {
                   Worldwide
                 </p>
                 <p className="mt-1 text-sm text-mist">
-                  Based in Chattogram, Bangladesh
+                  One desk in Chattogram
                 </p>
               </div>
             </div>
@@ -214,9 +236,9 @@ export default function Home() {
             <img
               src="/images/rakib-about.jpg"
               alt="Rakib Ahmed, founder of Rakib Web Studio"
-              className="relative aspect-[4/5] w-full object-cover"
+              className="relative aspect-[4/5] w-full object-cover [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
             />
-            <div className="absolute -bottom-8 -left-4 sm:-left-8">
+            <div className="absolute -bottom-6 -left-4 sm:-left-8">
               <div className="relative h-28 w-28">
                 <svg viewBox="0 0 100 100" className="spin-slow h-full w-full">
                   <defs>
@@ -240,94 +262,106 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Industry worlds */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
-        <Reveal>
-          <p className="text-sm font-semibold text-accent">Pick your world</p>
-          <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            Every industry wins customers differently.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            A gym sells memberships, a cafe sells the next visit, a salon
-            sells the slot. Your system is built around your money feature,
-            not a generic homepage.
-          </p>
-        </Reveal>
-        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
-          {worlds.map((world) => (
-            <Link
-              key={world.name}
-              href="/free-audit"
-              className="group bg-night p-7 transition hover:bg-panel"
-            >
-              <span
-                aria-hidden="true"
-                className="block h-1.5 w-12"
-                style={{ backgroundColor: world.color }}
-              />
-              <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight text-porcelain transition group-hover:text-accent">
-                {world.name}
-              </h3>
-              <p className="mt-3 text-base leading-relaxed text-mist">
-                {world.feature}
-              </p>
-              <p className="mt-6 text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8">
-                Get my free audit
-              </p>
-            </Link>
-          ))}
+      {/* Industry worlds: cream section, saturated cards */}
+      <section className="bg-[#F3EFE6] text-[#16130E]">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+          <Reveal>
+            <Eyebrow index="01" label="Pick your world" light />
+            <h2 className="mt-5 max-w-3xl font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
+              Every industry wins customers differently.
+            </h2>
+          </Reveal>
+          <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            {worlds.map((world) => (
+              <Reveal key={world.name}>
+                <Link
+                  href="/free-audit"
+                  className="group block h-full bg-white p-7 shadow-[0_1px_0_rgba(22,19,14,0.08)] transition hover:-translate-y-1 hover:shadow-xl"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="block h-1.5 w-12"
+                    style={{ backgroundColor: world.color }}
+                  />
+                  <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight transition group-hover:text-accent">
+                    {world.name}
+                  </h3>
+                  <p className="mt-3 text-base leading-relaxed text-[#5C554A]">
+                    {world.feature}
+                  </p>
+                  <p className="mt-6 text-sm font-semibold underline decoration-accent decoration-2 underline-offset-8">
+                    Get my free audit
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Manifesto */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
-        <Manifesto
-          text="Most businesses don't need more posts. They need one system: a website that converts, search that finds them, ads that measure, content that proves. I build that system around how your business actually wins customers."
-          highlights={["one system", "actually wins customers"]}
-        />
-      </section>
-
-      {/* Selected work */}
-      <section id="work" className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
-        <Reveal>
-          <p className="text-sm font-semibold text-accent">Selected work</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            Real businesses, live links.
-          </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            Hover a name to preview it. The full list is on the{" "}
-            <Link
-              href="/portfolio"
-              className="font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
-            >
-              portfolio page
-            </Link>
-            .
-          </p>
-        </Reveal>
-        <div className="mt-12">
-          <WorkList items={work} />
+      {/* Manifesto: dark, scroll-scrubbed */}
+      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+        <Eyebrow index="02" label="The system" />
+        <div className="mt-8">
+          <Manifesto
+            text="Most businesses don't need more posts. They need one system: a website that converts, search that finds them, ads that measure, content that proves. I build that system around how your business actually wins customers."
+            highlights={["one system", "actually wins customers"]}
+          />
         </div>
       </section>
 
-      {/* How I work */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
+      {/* Selected work: cream, cursor-following preview */}
+      <section id="work" className="bg-[#F3EFE6] text-[#16130E]">
+        <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+          <Reveal>
+            <Eyebrow index="03" label="Selected work" light />
+            <h2 className="mt-5 font-display text-4xl font-medium leading-[1.05] tracking-tight sm:text-6xl">
+              Real businesses, live links.
+            </h2>
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#5C554A] sm:text-lg">
+              Hover a name to preview it. The full list is on the{" "}
+              <Link
+                href="/portfolio"
+                className="font-semibold text-[#16130E] underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
+              >
+                portfolio page
+              </Link>
+              .
+            </p>
+          </Reveal>
+          <div className="mt-12">
+            <WorkList items={work} tone="light" />
+          </div>
+        </div>
+      </section>
+
+      {/* Process: dark widgets */}
+      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <Reveal>
-          <p className="text-sm font-semibold text-accent">How I work</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            Three rules protect your business.
+          <Eyebrow index="04" label="Process" />
+          <h2 className="mt-5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
+            Audit first. Staging, always. Verified live.
           </h2>
         </Reveal>
-        <div className="mt-12">
+        <div className="mt-14">
           <ProcessTabs />
         </div>
+        <Reveal>
+          <Link
+            href="/process"
+            className="mt-10 inline-block text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
+          >
+            See the full process
+          </Link>
+        </Reveal>
       </section>
 
       {/* Proof */}
       <section className="border-y border-line bg-panel">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <Reveal>
-            <blockquote className="max-w-3xl">
+            <Eyebrow index="05" label="Reviews" />
+            <blockquote className="mt-8 max-w-3xl">
               <p className="font-serif text-3xl font-medium italic leading-snug text-porcelain sm:text-4xl">
                 “Great SEO service with professional guidance and practical
                 strategies to improve Google rankings. Highly recommended!”
@@ -336,14 +370,22 @@ export default function Home() {
                 Faisal Iqbal, income tax lawyer. Five stars on Google.
               </footer>
             </blockquote>
-            <a
-              href={site.googleProfile}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-8 inline-block text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
-            >
-              Read it on Google
-            </a>
+            <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3">
+              <a
+                href={site.googleProfile}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
+              >
+                Read it on Google
+              </a>
+              <Link
+                href="/reviews"
+                className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
+              >
+                All reviews
+              </Link>
+            </div>
           </Reveal>
         </div>
       </section>
@@ -351,12 +393,12 @@ export default function Home() {
       {/* FAQ */}
       <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <Reveal>
-          <p className="text-sm font-semibold text-accent">FAQ</p>
-          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
+          <Eyebrow index="06" label="FAQ" />
+          <h2 className="mt-5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
             Questions, answered straight
           </h2>
         </Reveal>
-        <div className="mt-10">
+        <div className="mt-12">
           <FaqAccordion faqs={faqs} />
         </div>
       </section>
@@ -365,14 +407,13 @@ export default function Home() {
       <section className="border-t border-line">
         <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
           <Reveal>
-            <p className="text-sm font-semibold text-accent">Start here</p>
-            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-porcelain sm:text-5xl">
+            <Eyebrow index="07" label="Start here" />
+            <h2 className="mt-5 font-display text-4xl font-medium leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
               Send your website. Get the top 5 fixes.
             </h2>
             <p className="mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
               Checked by hand, in plain language, within 1 business day. No
-              obligation and no sales call required. If you want them fixed,
-              you get a fixed quote. If not, the list is yours.
+              obligation and no sales call required.
             </p>
             <p className="mt-8 flex items-center gap-2.5 text-sm text-mist">
               <span className="relative flex h-2 w-2">
@@ -388,21 +429,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Chat pill */}
-      <a
-        href={whatsappLink(
-          "Hi Rakib, I saw your website — I want my business to grow online"
-        )}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-porcelain px-4 py-2.5 text-sm font-semibold text-night shadow-2xl transition hover:bg-accent"
-      >
-        <span className="relative flex h-2 w-2">
-          <span className="absolute h-full w-full animate-ping rounded-full bg-[#1E9E57] opacity-60" />
-          <span className="h-2 w-2 rounded-full bg-[#1E9E57]" />
-        </span>
-        Message Rakib
-      </a>
+      <ChatPill />
     </>
   );
 }
