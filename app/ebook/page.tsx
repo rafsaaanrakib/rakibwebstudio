@@ -136,7 +136,7 @@ export default function EbookPage() {
           {/* CSS book cover */}
           <Reveal delay={0.12}>
             <div className="relative mx-auto w-full max-w-sm [perspective:1200px]">
-              <div className="relative aspect-[3/4] rotate-[-2deg] border border-line bg-panel shadow-[24px_32px_64px_rgba(22,19,14,0.18)] transition-transform duration-500 hover:rotate-0">
+              <div className="relative aspect-[3/4] rotate-[-2deg] border border-line bg-panel shadow-[30px_40px_80px_rgba(0,0,0,0.55)] transition-transform duration-500 hover:rotate-0">
                 <div className="absolute inset-y-0 left-0 w-[10px] bg-gradient-to-r from-black/60 to-transparent" />
                 <div className="flex h-full flex-col justify-between p-8 sm:p-10">
                   <div>

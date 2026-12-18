@@ -94,8 +94,8 @@ export default function ProcessTabs() {
               <span
                 className={`px-2.5 py-1 text-xs font-bold tracking-wide ${
                   row.ok
-                    ? "bg-[#DFF0E4] text-[#1E6B3A]"
-                    : "bg-[#FBE3D3] text-[#9A3D12]"
+                    ? "bg-[#1E3A2A] text-[#5FD68B]"
+                    : "bg-[#3A2415] text-[#F59E6C]"
                 }`}
               >
                 {row.chip}

@@ -60,7 +60,7 @@ export default function Manifesto({
             className="transition-opacity duration-300"
             style={{
               opacity: isLit ? 1 : 0.16,
-              color: isHighlight && isLit ? "#B8431B" : undefined,
+              color: isHighlight && isLit ? "#E4572E" : undefined,
             }}
           >
             {word}

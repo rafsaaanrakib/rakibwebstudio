@@ -7,8 +7,8 @@ html {
 }
 
 body {
-  background-color: #fafaf7;
-  color: #16130e;
+  background-color: #100d0a;
+  color: #f0e9dc;
 }
 
 a,
@@ -17,8 +17,8 @@ button {
 }
 
 ::selection {
-  background-color: #b8431b;
-  color: #fafaf7;
+  background-color: #e4572e;
+  color: #100d0a;
 }
 
 a:focus-visible,
@@ -26,7 +26,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #b8431b;
+  outline: 2px solid #e4572e;
   outline-offset: 3px;
 }
 
@@ -36,7 +36,7 @@ textarea:focus-visible {
 }
 
 input[type="range"] {
-  accent-color: #b8431b;
+  accent-color: #e4572e;
 }
 
 @media (prefers-reduced-motion: reduce) {

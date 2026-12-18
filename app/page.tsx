@@ -264,7 +264,7 @@ export default function Home() {
       </section>
 
       {/* Proof band */}
-      <section className="bg-[#14110C] text-[#ECECE6]">
+      <section className="border-y border-line bg-panel">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <Reveal>
             <blockquote className="max-w-3xl">
@@ -272,7 +272,7 @@ export default function Home() {
                 “Great SEO service with professional guidance and practical
                 strategies to improve Google rankings. Highly recommended!”
               </p>
-              <footer className="mt-7 text-sm text-[#B8B0A0]">
+              <footer className="mt-7 text-sm text-mist">
                 Faisal Iqbal, income tax lawyer. Five stars on Google.
               </footer>
             </blockquote>
@@ -280,7 +280,7 @@ export default function Home() {
               href={site.googleProfile}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-8 inline-block text-sm font-semibold text-[#ECECE6] underline decoration-[#E4572E] decoration-2 underline-offset-8 transition hover:text-white"
+              className="mt-8 inline-block text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
             >
               Read it on Google
             </a>
@@ -319,8 +319,8 @@ export default function Home() {
           </div>
           <p className="mt-10 flex items-center gap-2.5 text-sm text-mist">
             <span className="relative flex h-2 w-2">
-              <span className="absolute h-full w-full animate-ping rounded-full bg-[#1E9E57] opacity-60" />
-              <span className="h-2 w-2 rounded-full bg-[#1E9E57]" />
+              <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
+              <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
             </span>
             Online now. <LiveClock />.
           </p>
@@ -337,8 +337,8 @@ export default function Home() {
         className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-porcelain px-4 py-2.5 text-sm font-semibold text-night shadow-2xl transition hover:bg-accent hover:text-night"
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute h-full w-full animate-ping rounded-full bg-[#1E9E57] opacity-60" />
-          <span className="h-2 w-2 rounded-full bg-[#1E9E57]" />
+          <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
+          <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
         </span>
         Message Rakib
       </a>
