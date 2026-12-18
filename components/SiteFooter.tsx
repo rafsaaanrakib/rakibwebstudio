@@ -14,7 +14,29 @@ export default function SiteFooter() {
   return (
     <footer className="border-t border-line">
       <div className="mx-auto max-w-6xl px-6 pb-10 pt-16">
-        <div className="flex flex-wrap items-end justify-between gap-8">
+        <div className="pb-16 sm:pb-20">
+          <p className="font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-7xl">
+            Have a project
+            <br />
+            in mind?
+          </p>
+          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+            <Link
+              href="/free-audit"
+              className="rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-night transition hover:bg-porcelain"
+            >
+              Start with a free audit
+            </Link>
+            <a
+              href={`mailto:${site.contactEmail}`}
+              className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
+            >
+              {site.contactEmail}
+            </a>
+          </div>
+        </div>
+
+        <div className="flex flex-wrap items-end justify-between gap-8 border-t border-line pt-14">
           <div>
             <p className="font-display text-4xl font-extrabold leading-none tracking-tight text-porcelain sm:text-5xl">
               Rakib<span className="text-signal">.</span>
@@ -67,6 +89,7 @@ export default function SiteFooter() {
           </div>
           <div className="flex flex-col gap-2.5 text-sm text-mist">
             <p className="mb-1 text-sm font-semibold text-porcelain">Explore</p>
+            <Link href="/free-audit" className="hover:text-porcelain">Free audit</Link>
             <Link href="/services" className="hover:text-porcelain">Services</Link>
             <Link href="/platform" className="hover:text-porcelain">Platform</Link>
             <Link href="/work" className="hover:text-porcelain">Work</Link>

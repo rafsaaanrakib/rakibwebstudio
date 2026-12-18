@@ -60,6 +60,9 @@ export default {
     if (path === "/api/audit-report" && request.method === "POST") {
       return handleAuditReport(request, env);
     }
+    if (path === "/api/free-audit" && request.method === "POST") {
+      return handleFreeAudit(request, env);
+    }
     if (path === "/api/tool-result" && request.method === "POST") {
       return handleToolResult(request, env);
     }
@@ -380,6 +383,95 @@ async function handleAuditReport(request, env) {
   }
 
   return json({ ok: true, already });
+}
+
+
+// ---------- free-audit ----------
+// Reference-style lead magnet: industry + website URL + email. Lead note
+// goes to Rakib, confirmation to the visitor, contact joins newsletter.
+async function handleFreeAudit(request, env) {
+  if (!configured(env)) {
+    return json({ error: "The audit form is being set up — please try again in a day or two." }, 503);
+  }
+
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "Invalid request." }, 400);
+  }
+
+  if (body.company) return json({ ok: true }); // honeypot
+
+  const email = String(body.email || "").trim().toLowerCase();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) || email.length > 254) {
+    return json({ error: "That email address doesn't look right." }, 400);
+  }
+  const industry = String(body.industry || "Other").slice(0, 60);
+  let url = String(body.url || "").trim().slice(0, 300);
+  if (url && !/^https?:\/\//i.test(url)) url = "https://" + url;
+  if (!url || !/\.[a-z]{2,}/i.test(url)) {
+    return json({ error: "Add your website address so I can check it." }, 400);
+  }
+
+  const created = await resend(env, "/contacts", {
+    method: "POST",
+    body: JSON.stringify({ email, unsubscribed: false }),
+  });
+  if (!created.ok && !/already|exists|duplicate/i.test(created.text || "")) {
+    return json({ error: "Something went wrong on our side — please try again." }, 502);
+  }
+  try {
+    const segId = await findNewsletterSegmentId(env);
+    if (segId) await addContactToSegment(env, email, segId);
+  } catch {}
+
+  const lead = await resend(env, "/emails", {
+    method: "POST",
+    body: JSON.stringify({
+      from: FROM,
+      to: [REPLY_TO],
+      reply_to: email,
+      subject: `Free audit request — ${industry} — ${url}`,
+      html: emailShell({
+        label: "FREE AUDIT REQUEST",
+        title: "New audit to do by hand.",
+        bodyHtml:
+          `<p style="margin:0;">Industry: <strong>${escHtml(industry)}</strong></p>` +
+          `<p style="margin:8px 0 0;">Website: <strong>${escHtml(url)}</strong></p>` +
+          `<p style="margin:8px 0 0;">Reply to: <strong>${escHtml(email)}</strong></p>` +
+          `<p style="margin:18px 0 0;">Promised: top 5 fixes, checked by hand, within 1 business day.</p>`,
+        buttonLabel: "OPEN THEIR WEBSITE",
+        buttonHref: url,
+      }),
+    }),
+  });
+  if (!lead.ok) {
+    return json({ error: "Your request couldn't be sent — please try again." }, 502);
+  }
+
+  const token = await makeToken(email, env.NEWSLETTER_SECRET);
+  await resend(env, "/emails", {
+    method: "POST",
+    body: JSON.stringify({
+      from: FROM,
+      to: [email],
+      reply_to: REPLY_TO,
+      subject: "Your free website audit is in the queue",
+      html: emailShell({
+        label: "FREE WEBSITE AUDIT",
+        title: "Got it. Checking by hand.",
+        bodyHtml:
+          `<p style="margin:0;">I'll look at <strong>${escHtml(url)}</strong> myself — indexing, page titles, mobile speed, broken links and your business details — and reply with the top 5 fixes within 1 business day.</p>` +
+          `<p style="margin:18px 0 0;">No sales call required, no obligation. You're also on the newsletter now: one email whenever a new post goes live, unsubscribe anytime.</p>`,
+        buttonLabel: "SEE REAL WORK MEANWHILE",
+        buttonHref: `${SITE}/portfolio`,
+        unsubscribeHref: `${SITE}/api/unsubscribe?t=${token}`,
+      }),
+    }),
+  });
+
+  return json({ ok: true });
 }
 
 // ---------- unsubscribe ----------

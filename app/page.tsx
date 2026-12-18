@@ -5,18 +5,53 @@ import Manifesto from "@/components/dark/Manifesto";
 import WorkList, { type WorkItem } from "@/components/dark/WorkList";
 import ProcessTabs from "@/components/dark/ProcessTabs";
 import LiveClock from "@/components/dark/LiveClock";
+import FreeAuditForm from "@/components/FreeAuditForm";
+import FaqAccordion from "@/components/FaqAccordion";
 import { site, whatsappLink } from "@/data/site";
 import type { Metadata } from "next";
 
-// Design-direction demo (merged, "gallery poster"): gallery light
-// editorial base, burnt-orange identity, motion as proof of craft.
-// Homepage only; tokens flip the rest coherently for preview.
+// Reference-structure homepage (Rakib's call, 2026-12-18): portrait hero,
+// industry worlds, manifesto, work preview, process widgets, proof, FAQ,
+// free-audit funnel. Identity, content and proof are Rakib's own.
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
   description:
-    "Rakib Web Studio — websites, SEO, ads, content and video as one growth system for businesses worldwide. Websites from $800.",
+    "Rakib Web Studio — websites, SEO, ads, content and video as one growth system for businesses worldwide. Start with a free audit.",
 };
+
+const worlds = [
+  {
+    name: "Gyms and fitness",
+    feature: "Membership plans, offers and joining, without the front-desk bottleneck.",
+    color: "#E4572E",
+  },
+  {
+    name: "Cafes and bakeries",
+    feature: "Menu, ordering and checkout that turn scrollers into regulars.",
+    color: "#D98E4A",
+  },
+  {
+    name: "Salons, clinics and tutors",
+    feature: "QR booking and one live queue for walk-ins and appointments.",
+    color: "#7FB069",
+  },
+  {
+    name: "Shops and e-commerce",
+    feature: "Product pages and checkout built to convert, not just to list.",
+    color: "#4A90D9",
+  },
+  {
+    name: "Local services",
+    feature: "Google profile, service pages and one-tap contact from every screen.",
+    color: "#B565D8",
+  },
+  {
+    name: "Creators and coaches",
+    feature: "Content, offers and booking in one place your audience trusts.",
+    color: "#D94A6B",
+  },
+];
 
 const work: WorkItem[] = [
   {
@@ -71,26 +106,26 @@ const work: WorkItem[] = [
   },
 ];
 
-const services = [
+const faqs = [
   {
-    name: "Websites",
-    copy: "Fast, clear websites built to turn visitors into enquiries, orders and bookings.",
+    q: "What does a website cost?",
+    a: "Websites start from $800, growth work from $300 a month, ongoing care from $100 a month. Every project gets a fixed written quote before work starts, based on the audit, not a guess.",
   },
   {
-    name: "Search and ads",
-    copy: "SEO that compounds and ad campaigns measured against real enquiries, not impressions.",
+    q: "How long does it take?",
+    a: "Most websites ship in 2 to 4 weeks once content is ready. You see a preview first, and nothing goes live without your word.",
   },
   {
-    name: "Content and video",
-    copy: "Product video, Reels and photography that show the real business and build trust.",
+    q: "Do you only work in Bangladesh?",
+    a: "No. I am based in Chattogram and work with businesses worldwide, over WhatsApp, email and calls in your timezone's overlap.",
   },
   {
-    name: "Ordering and booking systems",
-    copy: "Menus, carts, checkout, queues and dashboards, built for how the business actually runs.",
+    q: "What do you need from me to start?",
+    a: "Your website or social page, and what you sell. The free audit comes first: five fixes, checked by hand, then a fixed quote if you want them done.",
   },
   {
-    name: "Ongoing care",
-    copy: "Offers updated, pages kept current, numbers watched. One partner after launch, not a handover and silence.",
+    q: "Who owns the website?",
+    a: "You do. Your domain, your content, your accounts. No lock-in, and handover includes everything you need to run it.",
   },
 ];
 
@@ -98,63 +133,90 @@ export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="mx-auto max-w-6xl px-6 pt-16 sm:pt-24">
-        <p className="text-sm font-semibold text-mist">
-          Rakib Ahmed, growth partner. <LiveClock />, working worldwide.
-        </p>
-        <h1 className="mt-6 max-w-4xl font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-7xl lg:text-[5.5rem]">
-          <span className="rise-line">
-            <span style={{ animationDelay: "0.05s" }}>
-              I build growth systems for
-            </span>
-          </span>
-          <span className="rise-line">
-            <span style={{ animationDelay: "0.18s" }}>
-              <RotatingWord
-                words={["gyms.", "cafes.", "salons.", "clinics.", "shops."]}
-              />
-              <span className="sr-only">
-                gyms, cafes, salons, clinics and shops
+      <section className="relative overflow-hidden">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 pb-20 pt-14 sm:pt-20 lg:grid-cols-[1.15fr_0.85fr] lg:pb-28">
+          <div>
+            <p className="flex items-center gap-2.5 text-sm font-semibold text-mist">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
+                <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
               </span>
-            </span>
-          </span>
-        </h1>
-        <p className="mt-7 max-w-2xl text-lg leading-relaxed text-mist sm:text-xl">
-          Website, search, ads and content as one system, so your business
-          gets found, trusted and chosen. Fixed pricing, real work, nothing
-          live without your word.
-        </p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-          <Link
-            href="/contact"
-            className="bg-accent px-7 py-3.5 text-sm font-bold text-night transition hover:bg-porcelain"
-          >
-            Start a project
-          </Link>
-          <a
-            href="#work"
-            className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
-          >
-            See the work
-          </a>
-        </div>
-        <p className="mt-8 text-sm text-mist">
-          Rated 5.0 on Google. Based in Chattogram, working worldwide.
-        </p>
+              Available now. <LiveClock />, working worldwide.
+            </p>
+            <h1 className="mt-6 font-display text-5xl font-extrabold leading-[1.02] tracking-tight text-porcelain sm:text-7xl lg:text-[5.2rem]">
+              <span className="rise-line">
+                <span style={{ animationDelay: "0.05s" }}>
+                  I build growth systems for
+                </span>
+              </span>
+              <span className="rise-line">
+                <span style={{ animationDelay: "0.18s" }}>
+                  <RotatingWord
+                    words={["gyms.", "cafes.", "salons.", "clinics.", "shops."]}
+                  />
+                  <span className="sr-only">
+                    gyms, cafes, salons, clinics and shops
+                  </span>
+                </span>
+              </span>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-relaxed text-mist">
+              Not one template sold to everyone. Your website, search, ads
+              and content built around how your industry actually wins
+              customers.
+            </p>
+            <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
+              <Link
+                href="/free-audit"
+                className="rounded-full bg-accent px-7 py-3.5 text-sm font-bold text-night transition hover:bg-porcelain"
+              >
+                Start with a free audit
+              </Link>
+              <a
+                href="#work"
+                className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
+              >
+                See the work
+              </a>
+            </div>
+            <div className="mt-12 flex flex-wrap gap-x-12 gap-y-6 border-t border-line pt-8">
+              <div>
+                <p className="font-display text-3xl font-extrabold tracking-tight text-porcelain">
+                  5.0
+                </p>
+                <p className="mt-1 text-sm text-mist">Rated on Google</p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-extrabold tracking-tight text-porcelain">
+                  Live systems
+                </p>
+                <p className="mt-1 text-sm text-mist">
+                  Ordering, booking, 13-page sites
+                </p>
+              </div>
+              <div>
+                <p className="font-display text-3xl font-extrabold tracking-tight text-porcelain">
+                  Worldwide
+                </p>
+                <p className="mt-1 text-sm text-mist">
+                  Based in Chattogram, Bangladesh
+                </p>
+              </div>
+            </div>
+          </div>
 
-        <Reveal>
-          <figure className="relative mt-14 sm:mt-20">
+          <div className="relative mx-auto w-full max-w-md lg:max-w-none">
             <div
               aria-hidden="true"
-              className="absolute -top-10 right-6 h-40 w-40 rounded-full bg-[#E4572E] sm:-top-14 sm:h-56 sm:w-56"
+              className="absolute -right-10 -top-10 h-64 w-64 rounded-full bg-accent sm:h-80 sm:w-80"
             />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/images/case-studies/metro-flex-gym.jpg"
-              alt="The cardio floor at Metro Flex Gym in Chattogram"
-              className="relative aspect-[16/10] w-full object-cover sm:aspect-[21/10]"
+              src="/images/rakib-about.jpg"
+              alt="Rakib Ahmed, founder of Rakib Web Studio"
+              className="relative aspect-[4/5] w-full object-cover"
             />
-            <div className="absolute -bottom-8 left-4 sm:left-8">
+            <div className="absolute -bottom-8 -left-4 sm:-left-8">
               <div className="relative h-28 w-28">
                 <svg viewBox="0 0 100 100" className="spin-slow h-full w-full">
                   <defs>
@@ -174,16 +236,51 @@ export default function Home() {
                 </span>
               </div>
             </div>
-            <figcaption className="mt-12 text-sm text-mist sm:mt-14">
-              Metro Flex Gym, Chattogram. A 13-page website, live on its own
-              domain since November 2026.
-            </figcaption>
-          </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* Industry worlds */}
+      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
+        <Reveal>
+          <p className="text-sm font-semibold text-accent">Pick your world</p>
+          <h2 className="mt-4 max-w-3xl font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
+            Every industry wins customers differently.
+          </h2>
+          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
+            A gym sells memberships, a cafe sells the next visit, a salon
+            sells the slot. Your system is built around your money feature,
+            not a generic homepage.
+          </p>
         </Reveal>
+        <div className="mt-12 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+          {worlds.map((world) => (
+            <Link
+              key={world.name}
+              href="/free-audit"
+              className="group bg-night p-7 transition hover:bg-panel"
+            >
+              <span
+                aria-hidden="true"
+                className="block h-1.5 w-12"
+                style={{ backgroundColor: world.color }}
+              />
+              <h3 className="mt-6 font-display text-2xl font-extrabold tracking-tight text-porcelain transition group-hover:text-accent">
+                {world.name}
+              </h3>
+              <p className="mt-3 text-base leading-relaxed text-mist">
+                {world.feature}
+              </p>
+              <p className="mt-6 text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8">
+                Get my free audit
+              </p>
+            </Link>
+          ))}
+        </div>
       </section>
 
       {/* Manifesto */}
-      <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
+      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
         <Manifesto
           text="Most businesses don't need more posts. They need one system: a website that converts, search that finds them, ads that measure, content that proves. I build that system around how your business actually wins customers."
           highlights={["one system", "actually wins customers"]}
@@ -193,12 +290,12 @@ export default function Home() {
       {/* Selected work */}
       <section id="work" className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            Selected work
+          <p className="text-sm font-semibold text-accent">Selected work</p>
+          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
+            Real businesses, live links.
           </h2>
           <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            Real businesses, live links. Hover a name to preview it; the full
-            list is on the{" "}
+            Hover a name to preview it. The full list is on the{" "}
             <Link
               href="/portfolio"
               className="font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
@@ -213,62 +310,25 @@ export default function Home() {
         </div>
       </section>
 
-      {/* What I do */}
-      <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
-        <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            What I do
-          </h2>
-        </Reveal>
-        <div className="mt-12">
-          {services.map((service) => (
-            <Reveal key={service.name}>
-              <div className="grid gap-2 border-t border-line py-7 sm:grid-cols-[1fr_2fr] sm:gap-10">
-                <h3 className="font-display text-xl font-bold tracking-tight text-porcelain sm:text-2xl">
-                  {service.name}
-                </h3>
-                <p className="max-w-prose text-base leading-relaxed text-mist sm:text-lg">
-                  {service.copy}
-                </p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-        <Reveal>
-          <p className="mt-10 text-base text-mist">
-            Pricing is fixed before work starts.{" "}
-            <Link
-              href="/services"
-              className="font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-4 transition hover:text-accent"
-            >
-              See services and starting prices
-            </Link>
-            .
-          </p>
-        </Reveal>
-      </section>
-
       {/* How I work */}
       <section className="mx-auto max-w-6xl px-6 pb-24 sm:pb-32">
         <Reveal>
-          <h2 className="font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
-            How I work
+          <p className="text-sm font-semibold text-accent">How I work</p>
+          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
+            Three rules protect your business.
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            Three rules protect your business while your website changes.
-          </p>
         </Reveal>
         <div className="mt-12">
           <ProcessTabs />
         </div>
       </section>
 
-      {/* Proof band */}
+      {/* Proof */}
       <section className="border-y border-line bg-panel">
         <div className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
           <Reveal>
             <blockquote className="max-w-3xl">
-              <p className="font-serif text-3xl font-medium italic leading-snug sm:text-4xl">
+              <p className="font-serif text-3xl font-medium italic leading-snug text-porcelain sm:text-4xl">
                 “Great SEO service with professional guidance and practical
                 strategies to improve Google rankings. Highly recommended!”
               </p>
@@ -288,43 +348,44 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CTA */}
+      {/* FAQ */}
       <section className="mx-auto max-w-6xl px-6 py-24 sm:py-32">
         <Reveal>
-          <h2 className="max-w-3xl font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-porcelain sm:text-6xl">
-            Your business next?
+          <p className="text-sm font-semibold text-accent">FAQ</p>
+          <h2 className="mt-4 font-display text-4xl font-extrabold tracking-tight text-porcelain sm:text-5xl">
+            Questions, answered straight
           </h2>
-          <p className="mt-6 max-w-2xl text-base leading-relaxed text-mist sm:text-lg">
-            Send your website and what you sell. You&apos;ll get the top
-            things holding it back, free, then a fixed quote if you want them
-            fixed.
-          </p>
-          <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-4">
-            <a
-              href={whatsappLink(
-                "Hi Rakib, I saw your website — I want my business to grow online"
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-accent px-7 py-3.5 text-sm font-bold text-night transition hover:bg-porcelain"
-            >
-              Chat on WhatsApp
-            </a>
-            <a
-              href={`mailto:${site.contactEmail}`}
-              className="text-sm font-semibold text-porcelain underline decoration-accent decoration-2 underline-offset-8 transition hover:text-accent"
-            >
-              {site.contactEmail}
-            </a>
-          </div>
-          <p className="mt-10 flex items-center gap-2.5 text-sm text-mist">
-            <span className="relative flex h-2 w-2">
-              <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
-              <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
-            </span>
-            Online now. <LiveClock />.
-          </p>
         </Reveal>
+        <div className="mt-10">
+          <FaqAccordion faqs={faqs} />
+        </div>
+      </section>
+
+      {/* Free audit */}
+      <section className="border-t border-line">
+        <div className="mx-auto grid max-w-6xl gap-12 px-6 py-24 sm:py-32 lg:grid-cols-2 lg:gap-20">
+          <Reveal>
+            <p className="text-sm font-semibold text-accent">Start here</p>
+            <h2 className="mt-4 font-display text-4xl font-extrabold leading-[1.05] tracking-tight text-porcelain sm:text-5xl">
+              Send your website. Get the top 5 fixes.
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-mist sm:text-lg">
+              Checked by hand, in plain language, within 1 business day. No
+              obligation and no sales call required. If you want them fixed,
+              you get a fixed quote. If not, the list is yours.
+            </p>
+            <p className="mt-8 flex items-center gap-2.5 text-sm text-mist">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
+                <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
+              </span>
+              Online now. <LiveClock />.
+            </p>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <FreeAuditForm />
+          </Reveal>
+        </div>
       </section>
 
       {/* Chat pill */}
@@ -334,11 +395,11 @@ export default function Home() {
         )}
         target="_blank"
         rel="noopener noreferrer"
-        className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-porcelain px-4 py-2.5 text-sm font-semibold text-night shadow-2xl transition hover:bg-accent hover:text-night"
+        className="fixed bottom-5 left-5 z-40 flex items-center gap-2.5 rounded-full bg-porcelain px-4 py-2.5 text-sm font-semibold text-night shadow-2xl transition hover:bg-accent"
       >
         <span className="relative flex h-2 w-2">
-          <span className="absolute h-full w-full animate-ping rounded-full bg-[#5FD68B] opacity-60" />
-          <span className="h-2 w-2 rounded-full bg-[#5FD68B]" />
+          <span className="absolute h-full w-full animate-ping rounded-full bg-[#1E9E57] opacity-60" />
+          <span className="h-2 w-2 rounded-full bg-[#1E9E57]" />
         </span>
         Message Rakib
       </a>
