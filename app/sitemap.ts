@@ -26,6 +26,9 @@ const LAST_CHANGE: Record<string, string> = {
   "/platform": CHANGED,
   "/privacy": "2026-10-24",
   "/terms": "2026-10-28",
+  "/free-audit": "2026-12-18",
+  "/process": "2026-12-18",
+  "/faq": "2026-12-18",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
