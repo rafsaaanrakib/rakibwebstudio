@@ -69,7 +69,7 @@ export default function ContactForm() {
       </h2>
 
       {status === "sent" ? (
-        <div className="mt-6 border border-mint/40 bg-night p-6">
+        <div aria-live="polite" className="mt-6 border border-mint/40 bg-night p-6">
           <p className="text-lg font-semibold text-porcelain">Message received ✓</p>
           <p className="mt-2 text-sm leading-relaxed text-mist">
             Thanks{name ? `, ${name}` : ""} — your enquiry is on its way to
@@ -112,6 +112,8 @@ export default function ContactForm() {
               </label>
               <input
                 id="cf-name"
+                name="name"
+                autoComplete="name"
                 required
                 value={name}
                 onChange={(e) => setName(e.target.value)}
@@ -126,6 +128,8 @@ export default function ContactForm() {
                 id="cf-email"
                 name="email"
                 type="email"
+                autoComplete="email"
+                spellCheck={false}
                 required
                 placeholder="you@yourbusiness.com"
                 value={email}
@@ -141,6 +145,8 @@ export default function ContactForm() {
                 id="cf-phone"
                 name="phone"
                 type="tel"
+                autoComplete="tel"
+                inputMode="tel"
                 placeholder="+1 555 000 0000"
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
@@ -153,6 +159,8 @@ export default function ContactForm() {
               </label>
               <input
                 id="cf-business"
+                name="business"
+                autoComplete="organization"
                 value={business}
                 onChange={(e) => setBusiness(e.target.value)}
                 className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
@@ -164,6 +172,7 @@ export default function ContactForm() {
               </label>
               <select
                 id="cf-goal"
+                name="goal"
                 value={goal}
                 onChange={(e) => setGoal(e.target.value)}
                 className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
@@ -182,6 +191,7 @@ export default function ContactForm() {
               </label>
               <select
                 id="cf-budget"
+                name="budget"
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 className="mt-2 w-full border border-line bg-night px-3 py-2.5 text-sm text-porcelain"
@@ -199,6 +209,7 @@ export default function ContactForm() {
               </label>
               <textarea
                 id="cf-message"
+                name="message"
                 rows={4}
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
@@ -208,7 +219,7 @@ export default function ContactForm() {
           </div>
 
           {status === "error" && (
-            <p className="mt-4 border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
+            <p role="alert" className="mt-4 border border-red-400/40 bg-red-950/30 px-4 py-3 text-sm text-red-200">
               That didn't send — please try again, or reach Rakib directly on{" "}
               <a
                 href={whatsappLink(compose())}

@@ -56,6 +56,9 @@ export default function WorkList({
             key={item.name}
             src={item.image}
             alt=""
+            width={330}
+            height={220}
+            loading="lazy"
             className="absolute left-0 top-0 h-[220px] w-[330px] object-cover shadow-2xl"
             style={{ opacity: active === i ? 1 : 0 }}
           />
@@ -71,6 +74,7 @@ export default function WorkList({
               <img
                 src={item.image}
                 alt={item.alt}
+                loading="lazy"
                 className="mb-5 aspect-[16/10] w-full object-cover md:hidden"
               />
               <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-2">

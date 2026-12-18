@@ -56,7 +56,9 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
             <img
               src={project.image}
               alt={`${project.name} — case study`}
-              className="mt-10 w-full border border-line"
+              width={1200}
+              height={675}
+              className="mt-10 aspect-video w-full border border-line object-cover"
             />
           </>
         )}

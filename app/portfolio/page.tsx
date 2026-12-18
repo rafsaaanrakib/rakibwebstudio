@@ -135,6 +135,7 @@ export default function PortfolioPage() {
               <img
                 src={card.image}
                 alt={`${card.name} — ${card.tag}`}
+                loading="lazy"
                 className="aspect-video w-full border border-line object-cover"
               />
               <p className="mt-5 text-sm font-semibold text-mist">

@@ -51,7 +51,7 @@ export default function FreeAuditForm() {
 
   if (status === "done") {
     return (
-      <div className="border border-line bg-panel p-6 sm:p-8">
+      <div aria-live="polite" className="border border-line bg-panel p-6 sm:p-8">
         <p className="font-display text-2xl font-extrabold tracking-tight text-porcelain">
           Got it. Checking by hand.
         </p>
@@ -78,6 +78,7 @@ export default function FreeAuditForm() {
         </label>
         <select
           id="fa-industry"
+          name="industry"
           value={industry}
           onChange={(e) => setIndustry(e.target.value)}
           className={inputClass}
@@ -95,7 +96,11 @@ export default function FreeAuditForm() {
         </label>
         <input
           id="fa-url"
+          name="url"
           type="text"
+          inputMode="url"
+          autoComplete="url"
+          spellCheck={false}
           required
           value={url}
           onChange={(e) => setUrl(e.target.value)}
@@ -109,7 +114,10 @@ export default function FreeAuditForm() {
         </label>
         <input
           id="fa-email"
+          name="email"
           type="email"
+          autoComplete="email"
+          spellCheck={false}
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -131,14 +139,14 @@ export default function FreeAuditForm() {
         disabled={status === "sending"}
         className="mt-7 w-full rounded-full bg-accent px-7 py-4 text-sm font-bold text-night transition hover:bg-porcelain disabled:opacity-60"
       >
-        {status === "sending" ? "Sending..." : "Send me my audit"}
+        {status === "sending" ? "Sending…" : "Send me my audit"}
       </button>
       <p className="mt-4 text-sm leading-relaxed text-mist">
         Checked by hand, reply within 1 business day. No obligation, no sales
         call required.
       </p>
       {status === "error" && (
-        <p className="mt-4 text-sm font-semibold text-accent">{message}</p>
+        <p role="alert" className="mt-4 text-sm font-semibold text-accent">{message}</p>
       )}
     </form>
   );

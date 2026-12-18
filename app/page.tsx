@@ -236,6 +236,9 @@ export default function Home() {
             <img
               src="/images/rakib-about.jpg"
               alt="Rakib Ahmed, founder of Rakib Web Studio"
+              width={800}
+              height={1280}
+              fetchPriority="high"
               className="relative aspect-[4/5] w-full object-cover [mask-image:linear-gradient(to_bottom,black_82%,transparent)]"
             />
             <div className="absolute -bottom-6 -left-4 sm:-left-8">

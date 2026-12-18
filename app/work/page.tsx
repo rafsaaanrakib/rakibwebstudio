@@ -42,6 +42,7 @@ export default function WorkPage() {
                   <img
                     src={p.image}
                     alt={`${p.name} — case study`}
+                    loading="lazy"
                     className="mb-5 aspect-video w-full border border-line object-cover"
                   />
                 )}

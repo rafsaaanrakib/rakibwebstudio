@@ -39,7 +39,7 @@ export default function SubscribeForm({ source = "site" }: { source?: string }) 
 
   if (status === "done") {
     return (
-      <p className="border border-line bg-panel px-5 py-4 text-sm leading-relaxed text-porcelain">
+      <p aria-live="polite" className="border border-line bg-panel px-5 py-4 text-sm leading-relaxed text-porcelain">
         You&apos;re in. Check your inbox — the 5 Leaks checklist is on its way to{" "}
         <span className="font-semibold">{email}</span>.
       </p>
@@ -61,7 +61,10 @@ export default function SubscribeForm({ source = "site" }: { source?: string }) 
         </label>
         <input
           id={`nl-email-${source}`}
+          name="email"
           type="email"
+          autoComplete="email"
+          spellCheck={false}
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
@@ -87,7 +90,11 @@ export default function SubscribeForm({ source = "site" }: { source?: string }) 
           {status === "sending" ? "Joining…" : "Subscribe free"}
         </button>
       </div>
-      {status === "error" && <p className="mt-3 text-sm text-red-300">{message}</p>}
+      {status === "error" && (
+        <p role="alert" className="mt-3 text-sm text-red-300">
+          {message}
+        </p>
+      )}
       <p className="mt-3 text-sm font-semibold text-mist/70">
         Free forever. One email per new post. Unsubscribe in one click.
       </p>

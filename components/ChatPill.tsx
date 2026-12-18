@@ -74,7 +74,7 @@ export default function ChatPill() {
           </div>
 
           {status === "done" ? (
-            <p className="mt-5 text-sm leading-relaxed text-mist">
+            <p aria-live="polite" className="mt-5 text-sm leading-relaxed text-mist">
               Message sent. I will reply to your email within 1 business day.
               WhatsApp details come with my first reply.
             </p>
@@ -84,6 +84,8 @@ export default function ChatPill() {
                 Your name
                 <input
                   required
+                  name="name"
+                  autoComplete="name"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className={inputClass}
@@ -95,6 +97,9 @@ export default function ChatPill() {
                 <input
                   required
                   type="email"
+                  name="email"
+                  autoComplete="email"
+                  spellCheck={false}
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className={inputClass}
@@ -105,11 +110,12 @@ export default function ChatPill() {
                 Message
                 <textarea
                   required
+                  name="message"
                   rows={3}
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className={inputClass}
-                  placeholder="Tell me about your business..."
+                  placeholder="Tell me about your business…"
                 />
               </label>
               <button
@@ -117,10 +123,10 @@ export default function ChatPill() {
                 disabled={status === "sending"}
                 className="mt-4 w-full rounded-full bg-accent px-5 py-3 text-sm font-bold text-night transition hover:bg-porcelain disabled:opacity-60"
               >
-                {status === "sending" ? "Sending..." : "Send message"}
+                {status === "sending" ? "Sending…" : "Send message"}
               </button>
               {status === "error" && (
-                <p className="mt-3 text-xs font-semibold text-accent">
+                <p role="alert" className="mt-3 text-xs font-semibold text-accent">
                   Could not send. Email {site.contactEmail} instead.
                 </p>
               )}

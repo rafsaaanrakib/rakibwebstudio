@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import localFont from "next/font/local";
 import "./globals.css";
@@ -56,6 +56,11 @@ const plexMono = localFont({
   variable: "--font-plex-mono",
   display: "swap",
 });
+
+export const viewport: Viewport = {
+  themeColor: "#100d0a",
+  colorScheme: "dark",
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -117,9 +122,15 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${archivo.variable} ${piazzolla.variable} ${plexMono.variable}`}>
       <body className="bg-night font-sans text-porcelain antialiased">
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[100] focus:bg-accent focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-night"
+        >
+          Skip to content
+        </a>
         <SmoothScroll />
         <SiteHeader />
-        <main>{children}</main>
+        <main id="main">{children}</main>
         <SiteFooter />
         <Script
           src={`https://www.googletagmanager.com/gtag/js?id=${site.gaId}`}

@@ -122,6 +122,8 @@ export default function PostPage({ params }: { params: { slug: string } }) {
               <img
                 src={post.image.src}
                 alt={post.image.alt}
+                width={1200}
+                height={630}
                 className="h-auto w-full border border-line"
               />
             </figure>
