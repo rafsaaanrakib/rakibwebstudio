@@ -31,6 +31,8 @@ const LAST_CHANGE: Record<string, string> = {
   "/faq": "2026-12-18",
   "/best-digital-marketing-agency-in-bangladesh": "2026-12-22",
   "/best-digital-marketing-agency-in-dhaka": "2026-12-22",
+  "/digital-marketing-agency-in-bangladesh": "2026-12-22",
+  "/digital-marketing-agency-in-dhaka": "2026-12-22",
 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
