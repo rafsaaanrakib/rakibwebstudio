@@ -99,6 +99,8 @@ export default function SiteFooter() {
             <Link href="/ebook" className="hover:text-porcelain">The Book — $11.99</Link>
             <Link href="/newsletter" className="hover:text-porcelain">Newsletter</Link>
             <Link href="/reviews" className="hover:text-porcelain">Reviews</Link>
+            <Link href="/best-digital-marketing-agency-in-bangladesh" className="hover:text-porcelain">Best agencies in Bangladesh</Link>
+            <Link href="/best-digital-marketing-agency-in-dhaka" className="hover:text-porcelain">Best agencies in Dhaka</Link>
             <Link href="/privacy" className="hover:text-porcelain">Privacy</Link>
             <Link href="/terms" className="hover:text-porcelain">Terms</Link>
           </div>
