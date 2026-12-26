@@ -71,6 +71,7 @@ export default function EbookPage() {
     "@context": "https://schema.org",
     "@type": "Product",
     name: "Website to Customers",
+    image: `${site.url}/images/website-to-customers-cover.png`,
     description:
       "A simple system for turning visitors into paying clients. 14 chapters, 30-day plan, worksheets. $11.99.",
     author: { "@type": "Person", name: "Rakib Ahmed", url: `${site.url}/about` },
