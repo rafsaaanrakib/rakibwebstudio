@@ -83,6 +83,49 @@ const cards: Card[] = [
   },
 ];
 
+const concepts: Card[] = [
+  {
+    name: "Green Arrow International School",
+    tag: "Education · Concept Redesign",
+    copy: "Warm editorial admission-first design for a Nikunja school. Fixes their live site still selling Session 2026 while January 2027 admission forms are open.",
+    image: "/images/concept-redesigns/green-arrow-school.jpg",
+    href: "https://green-arrow-school-demo.pages.dev",
+    cta: "Open live concept →",
+  },
+  {
+    name: "Hijaz Hajj Umrah",
+    tag: "Travel · Concept Redesign",
+    copy: "Serene travel-journal design built around one Umrah group journey, date by date. Fixes one package page showing two different prices for the same 14–26 January trip.",
+    image: "/images/concept-redesigns/hijaz-umrah.jpg",
+    href: "https://hijaz-umrah-demo.pages.dev",
+    cta: "Open live concept →",
+  },
+  {
+    name: "Inner Texture",
+    tag: "Interior Design · Concept Redesign",
+    copy: "Dark, gallery-first portfolio for a 15-year Gulshan design-and-build studio. Fixes a placeholder phone number — literally +880 1XXX–XXXXXX — on their live site.",
+    image: "/images/concept-redesigns/inner-texture.jpg",
+    href: "https://inner-texture-demo.pages.dev",
+    cta: "Open live concept →",
+  },
+  {
+    name: "Attic Design",
+    tag: "Architecture · Concept Redesign",
+    copy: "Blueprint drawing-sheet design — grid, mono labels, projects as a numbered drawing index. Fixes a homepage titled “Home - Laravel” with services copy naming another firm.",
+    image: "/images/concept-redesigns/attic-design.jpg",
+    href: "https://attic-design-demo.pages.dev",
+    cta: "Open live concept →",
+  },
+  {
+    name: "Rajashree Sarees",
+    tag: "Fashion Retail · Concept Redesign",
+    copy: "Catalogue shopfront for an own-factory Tangail, Jamdani and Banarasi seller. Fixes a homepage that says “This website is being developed” with its Explore button pointing at google.com.",
+    image: "/images/concept-redesigns/rajashree-sarees.jpg",
+    href: "https://rajashree-sarees-demo.pages.dev",
+    cta: "Open live concept →",
+  },
+];
+
 export default function PortfolioPage() {
   return (
     <div className="mx-auto max-w-6xl px-6 py-16 sm:py-24">
@@ -116,8 +159,8 @@ export default function PortfolioPage() {
           </a>
         </div>
         <p className="mt-6 font-mono text-[11px] uppercase leading-relaxed tracking-[0.18em] text-mist">
-          ★ 5.0 on Google · Every project below is real work, with live links
-          where they exist
+          ★ 5.0 on Google · Real client work first, labelled concept
+          redesigns after
         </p>
       </Reveal>
 
@@ -166,6 +209,63 @@ export default function PortfolioPage() {
             </article>
           </Reveal>
         ))}
+      </div>
+
+      <div className="mt-20 border-t border-line pt-12 sm:mt-24">
+        <Reveal>
+          <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-mist">
+            Sample work — not client projects
+          </p>
+          <h2 className="mt-3 font-display text-3xl font-extrabold uppercase tracking-tight text-porcelain sm:text-5xl">
+            Concept Redesigns
+          </h2>
+          <p className="mt-5 max-w-2xl text-base leading-relaxed text-mist">
+            Five industries, five completely different designs. Each concept
+            below is sample work I built to show what a business could look
+            like online — using their real logo and photos, and fixing a real
+            problem on their current site. These businesses are not clients;
+            the designs are mine.
+          </p>
+        </Reveal>
+        <div className="mt-12 grid gap-x-8 gap-y-14 sm:grid-cols-2">
+          {concepts.map((card) => (
+            <Reveal key={card.name}>
+              <article>
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${card.name} — open live concept redesign`}
+                >
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={card.image}
+                    alt={`${card.name} concept redesign homepage`}
+                    loading="lazy"
+                    className="aspect-video w-full border border-line object-cover object-top transition hover:border-accent"
+                  />
+                </a>
+                <p className="mt-5 font-mono text-[11px] uppercase tracking-[0.22em] text-mist">
+                  {card.tag}
+                </p>
+                <h3 className="mt-2 font-display text-2xl font-extrabold uppercase tracking-tight text-porcelain">
+                  {card.name}
+                </h3>
+                <p className="mt-3 max-w-prose text-sm leading-relaxed text-mist sm:text-base">
+                  {card.copy}
+                </p>
+                <a
+                  href={card.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 inline-block font-mono text-[11px] uppercase tracking-[0.18em] text-accent transition hover:text-porcelain"
+                >
+                  {card.cta}
+                </a>
+              </article>
+            </Reveal>
+          ))}
+        </div>
       </div>
 
       <Reveal>
